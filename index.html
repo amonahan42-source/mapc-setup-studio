@@ -1,603 +1,751 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>MAPC Setup Studio</title>
 <style>
-:root{
-  --forest:#103a2e;
-  --forest2:#1a5240;
-  --gold:#c7a765;
-  --cream:#faf5e9;
-  --bg:#f4f0e6;
-  --ink:#20372d;
-  --muted:#637468;
-  --line:#e2d9c8;
-  --danger:#9e2a2b;
-  --danger-bg:#fdecec;
-  --warn:#9a6700;
-  --warn-bg:#fff8dc;
-  --ok:#1b6b45;
-  --ok-bg:#e6f4ec;
-}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}
-.hero{background:radial-gradient(ellipse at 92% 0%,#35684d,transparent 48%),linear-gradient(135deg,#09271e,#174635);color:var(--cream);border-bottom:5px solid var(--gold)}
-.hero-inner{max-width:1360px;margin:auto;padding:20px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
-.kicker{color:#e2c583;font-size:11px;letter-spacing:.18em;font-weight:800;text-transform:uppercase}
-.hero h1{font:normal clamp(24px,3.8vw,36px)/1.08 Georgia,serif;margin:4px 0}
-.hero-sub{color:#d8e1d5;font-size:13px;margin:0}
-.status-bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-.pill{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;font-size:12px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;border:1px solid var(--gold);background:rgba(16,58,46,.8);color:#f7e8c4}
-.pill .dot{width:8px;height:8px;border-radius:50%;background:#5cd68d}
-.pill.draft .dot{background:#f0b44c}
-
-.wrap{max-width:1360px;margin:auto;padding:14px 18px 64px}
-.sync-bar{background:#fffdf7;border:1px solid var(--line);border-radius:12px;padding:11px 14px;margin-bottom:12px;display:flex;gap:10px;flex-wrap:wrap;align-items:center;box-shadow:0 3px 12px #18311b08}
-.sync-bar label{font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);display:flex;flex-direction:column;gap:3px}
-.sync-bar .url-in{min-width:250px;flex:1}
-.sync-msg{font-size:12px;font-weight:700;color:var(--forest);margin-left:auto}
-
-.rot-strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:12px;align-items:stretch}
-.rot-box{background:#fffdf7;border:1px solid var(--line);border-radius:11px;padding:10px 12px}
-.rot-box small{display:block;font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.1em;color:#8a6a2e;margin-bottom:5px}
-.rot-row{display:flex;gap:6px;flex-wrap:wrap}
-
-.pace-bar{background:#fffdf7;border:1px solid var(--line);border-radius:11px;padding:10px 14px;margin-bottom:12px;display:flex;gap:12px;flex-wrap:wrap;align-items:center}
-.pace-bar label{font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);display:flex;align-items:center;gap:6px}
-
-.input,.select{padding:7px 9px;border:1px solid #cbbda3;border-radius:7px;background:#fff;font:inherit;color:var(--ink)}
-.select.sm,.input.sm{padding:5px 7px;font-size:12.5px}
-.btn{border:1px solid var(--forest);background:var(--forest);color:#fff;border-radius:8px;padding:8px 13px;font:700 13px system-ui;cursor:pointer;white-space:nowrap}
-.btn:hover{filter:brightness(1.08)}
-.btn.gold{background:#9b752d;border-color:#9b752d}
-.btn.outline{background:#fff9ee;color:var(--forest);border-color:#cbbda3}
-.btn.danger{background:#fff;color:var(--danger);border-color:#dfb0b0}
-.btn.sm{padding:5px 9px;font-size:12px}
-
-.nav{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0}
-.nav button{border:1px solid #d4c9b5;background:#fff9ee;border-radius:8px;padding:8px 11px;color:var(--forest);font:700 12.5px system-ui;cursor:pointer}
-.nav button.on{background:var(--forest);border-color:var(--forest);color:#fff}
-
-.panel{background:#fffdf7;border:1px solid var(--line);border-radius:13px;padding:16px 18px;margin:12px 0;box-shadow:0 4px 16px #18311b08}
-.panel-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;margin-bottom:10px}
-.panel h2{font:normal 22px Georgia,serif;color:var(--forest);margin:0}
-.sub{color:var(--muted);font-size:12.5px;margin:2px 0 10px}
-
-.alert{border-radius:9px;padding:10px 13px;margin-bottom:12px;font-size:13px;font-weight:600}
-.alert.warn{background:var(--warn-bg);border:1px solid #e6cb7a;color:var(--warn)}
-.alert.danger{background:var(--danger-bg);border:1px solid #e2a7a7;color:var(--danger)}
-.alert.ok{background:var(--ok-bg);border:1px solid #a8d8bd;color:var(--ok)}
-
-.stats-row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;align-items:center}
-.stat-chip{background:#f7f2e6;border:1px solid #dfd3bc;border-radius:9px;padding:6px 11px;font-size:12px}
-.stat-chip b{color:var(--forest);font-size:14px;margin-right:3px}
-
-.table-wrap{overflow:auto}
-table{width:100%;border-collapse:collapse;font-size:13px}
-th{text-align:left;background:#ebeadf;color:#305044;font-size:10.5px;text-transform:uppercase;letter-spacing:.06em;padding:8px 9px;white-space:nowrap}
-th.sortable{cursor:pointer;user-select:none}
-th.sortable:hover{background:#dfddd0}
-td{padding:6px 8px;border-bottom:1px solid #eae5d9;vertical-align:middle}
-tr:nth-child(even) td{background:#fbf8f0}
-tr.row-out td{opacity:.52}
-tr.row-maybe td{background:#fffdf2}
-td.ctr,th.ctr{text-align:center}
-
-.card{border:1px solid #dfd4bf;background:#fbf8f0;border-radius:11px;padding:12px 14px;margin-bottom:12px}
-.card-top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px}
-.card-title{font:bold 14px system-ui;color:var(--forest)}
-.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.side-panel{background:#fff;border:1px solid #e3dac8;border-radius:9px;padding:10px 12px}
-.side-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;font-size:11.5px;font-weight:800;color:#8a6a2e;text-transform:uppercase;letter-spacing:.06em}
-.pair-row{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px}
-.stroke-pills{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:6px}
-.sp{background:#f2ead8;border:1px solid #dccaa4;border-radius:6px;padding:2px 8px;font-size:11.5px;color:var(--forest);font-weight:700}
-
-.dot-strip{display:grid;grid-template-columns:repeat(18,minmax(20px,1fr));gap:2px;margin-top:6px;font-size:10px;text-align:center}
-.dot-cell{background:#faf6ec;border:1px solid #e2d8c5;border-radius:4px;padding:2px 1px}
-.dot-cell.seg2{background:#f2f6f0}
-.dot-cell.seg3{background:#f7f2ea}
-.dot-cell b{display:block;font-size:9px;color:var(--muted)}
-.dot-cell i{display:block;font-style:normal;font-size:8.5px;color:#8a6a2e}
-.dot-cell span{display:block;color:var(--forest);font-weight:900;min-height:13px;font-size:10.5px;line-height:1.1}
-
-.badge{display:inline-block;padding:2px 7px;border-radius:999px;font-size:11px;font-weight:700;margin:2px 3px 2px 0}
-.badge.rep{background:var(--warn-bg);color:var(--warn);border:1px solid #e6cb7a}
-.badge.over{background:var(--danger-bg);color:var(--danger);border:1px solid #e2a7a7}
-.badge.ok{background:var(--ok-bg);color:var(--ok);border:1px solid #a8d8bd}
-
-.cart-pair-stack{display:flex;flex-direction:column;align-items:flex-start;gap:4px}
-.rider-slot{display:inline-flex;align-items:center;gap:6px;padding:3px 8px;margin:0;border-radius:7px;border:1px solid transparent;white-space:nowrap}
-.rider-slot.is-driver{border:1.5px solid var(--forest);background:#f3efe3;border-radius:8px;padding:3px 9px}
-.driver-btn{display:inline-flex;align-items:center;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:700;cursor:pointer;border:1px solid #cbbda3;background:#fff9ee;color:var(--muted)}
-.driver-btn.on{background:var(--forest);color:#fff;border-color:var(--forest)}
-
-.room-card{background:#fff;border:1px solid #dfd3bc;border-radius:10px;padding:10px 12px}
-.room-hdr{display:flex;justify-content:space-between;align-items:center;font-size:12px;font-weight:800;color:var(--forest);margin-bottom:6px;border-bottom:1px solid #efe7d6;padding-bottom:4px}
-.room-col-lbl{font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:#8a6a2e;margin:4px 0 3px}
-
-.singles-box{background:#fbf8f0;border:1px solid #e4dac7;border-radius:7px;padding:6px 9px;margin-top:6px;font-size:12px}
-.singles-line{display:flex;justify-content:space-between;align-items:center;padding:3px 0;border-top:1px dashed #e5dccb}
-.singles-line:first-child{border-top:0}
-
-.ro-val{display:inline-block;min-width:34px;padding:3px 8px;border-radius:6px;background:#efe9da;color:var(--forest);font-weight:700;font-variant-numeric:tabular-nums}
-.vs-tag{display:inline-block;font-size:10.5px;font-weight:800;text-transform:uppercase;letter-spacing:.05em;color:#8a6a2e;margin:0 6px}
-.match-sub{font-size:12px;color:var(--muted)}
-
-.tee-brand{background:linear-gradient(135deg,#0c3126,#184938);color:var(--cream);border-radius:10px;padding:12px 16px;margin-bottom:12px;border-bottom:3px solid var(--gold);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}
-.tee-brand h3{font:normal 21px Georgia,serif;margin:0;color:#fff5e0}
-.tee-brand small{color:#e2c583;font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;display:block}
-
-.opt-bar{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-bottom:10px}
-.hole-chip{display:inline-block;padding:3px 8px;border-radius:6px;background:#f2ead8;border:1px solid #dccaa4;font-size:12px;font-weight:700;color:var(--forest);margin:2px 4px 2px 0}
-
-.cart-round-block{margin-bottom:18px}
-.cart-round-break{page-break-before:always;break-before:page}
-.cart-round-break:first-child{page-break-before:auto;break-before:auto}
-
-
-.hcp-compact-panel{padding:12px 14px}
-.hcp-table th,.hcp-table td{padding:4px 6px;font-size:12px}
-.hcp-name-cell{white-space:nowrap}
-.hcp-num-cell{width:54px;padding:3px 4px!important}
-.hcp-num-in{width:52px;padding:3px 5px!important;font-size:12px;text-align:center;font-weight:700}
-.ro-val.sm-val{min-width:26px;padding:2px 5px;font-size:11.5px}
-.hcp-ghin-in{width:118px;padding:3px 6px!important;font-size:12px}
-.hcp-note-in{width:100%;min-width:170px;padding:3px 6px!important;font-size:12px}
-.out-roster-box{margin-top:16px;padding-top:12px;border-top:2px solid #dfd3bc}
-.out-roster-title{font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-bottom:6px}
-.row-blank td{background:#f9f6ee!important}
-
-.sc-card{border:2px solid var(--forest);border-radius:10px;padding:12px 14px;margin-bottom:16px;background:linear-gradient(180deg,#fffdf8 0%,#ffffff 100%);box-shadow:0 3px 10px #103a2e12}
-.sc-page-break{page-break-before:always;break-before:page}
-.sc-page-break:first-child{page-break-before:auto;break-before:auto}
-.sc-top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;background:linear-gradient(135deg,#0c3126,#184938);color:#faf5e9;border-bottom:3px solid var(--gold);border-radius:7px;padding:7px 12px;margin-bottom:8px}
-.sc-title{font:bold 15px Georgia,serif;color:#fff5e0}
-.sc-meta{font-size:12px;color:#f3e6c8;font-weight:700}
-.sc-table{width:100%;border-collapse:collapse;font-size:11px;table-layout:fixed}
-.sc-table th,.sc-table td{border:1px solid #5c7065;padding:3px 2px;text-align:center;vertical-align:middle}
-.sc-table th{background:#e6eee9;color:#103a2e;font-size:9.5px;font-weight:800}
-.sc-table th.lbl-col,.sc-table td.lbl-col{text-align:left;width:142px;padding-left:6px;padding-right:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.sc-table th.tot-col,.sc-table td.tot-col{width:38px;font-weight:800;background:#f5efe0;color:#103a2e}
-.sc-table tr.sc-par-row td,.sc-table tr.sc-par-row th{background:#faf4e4;color:#103a2e}
-.sc-table tr.sc-par-row td{font-size:14px;font-weight:900;line-height:1.15;padding:4px 2px}
-.sc-table tr.sc-par-row td.tot-col{font-size:13px;background:#efe4c6}
-.sc-table tr.sc-write td{height:27px;position:relative;background:#fff}
-.sc-table tr.sc-write td.tot-col{background:#f8f4ea}
-
-
-.sc-table th.is-ld,.sc-table td.col-ld{
-  border-left:1.5px solid #6a8779!important;
-  border-right:1.5px solid #6a8779!important;
-}
-.sc-table th.is-ld{
-  border-top:3px solid #184938!important;
-  background:#f2f6f4!important;
-  color:#103a2e!important;
-  padding-top:3px!important;
-}
-.sc-table tr:last-child td.col-ld{
-  border-bottom:2px solid #184938!important;
-}
-
-.sc-table th.is-ctp,.sc-table td.col-ctp{
-  border-left:1.5px solid #c2a568!important;
-  border-right:1.5px solid #c2a568!important;
-}
-.sc-table th.is-ctp{
-  border-top:3px solid #9b752d!important;
-  background:#fbf7ee!important;
-  color:#6e4c0e!important;
-  padding-top:3px!important;
-}
-.sc-table tr:last-child td.col-ctp{
-  border-bottom:2px solid #9b752d!important;
-}
-
-.sc-badge-inline{
-  display:flex;align-items:center;justify-content:center;gap:2px;
-  margin:2px auto 1px;width:fit-content;
-  font-size:8.5px;font-weight:900;letter-spacing:.03em;
-  padding:1px 4px;border-radius:3px;line-height:1.15
-}
-.cb-ld{background:#184938!important;color:#fff5e0!important}
-.cb-ctp{background:#9b752d!important;color:#fffdf7!important}
-.sc-club-svg{width:14px;height:14px;display:inline-block;flex-shrink:0}
-.sc-status-line td{height:21px!important;background:#faf8f2!important;font-size:10px;color:#5c6e63;text-align:left!important;padding-left:8px!important}
-.sc-status-line td.tot-col{background:#f5efe0!important}
-
-.sc-table th,.sc-table td{
-  border-top:1px solid #5c7065;
-  border-right:1px solid #5c7065;
-  border-bottom:1px solid #5c7065;
-  border-left:1px solid #5c7065;
-}
-.sc-table tr.sc-match-a td{border-top:2px solid #103a2e!important;background:#fbfaf5}
-.sc-table tr.sc-match-b td{border-bottom:2px solid #103a2e!important;background:#fbfaf5}
-.sc-table tr.sc-match-a td.lbl-col,.sc-table tr.sc-match-b td.lbl-col{border-left:3px solid #9b752d!important}
-.sc-table tr.sc-match-a td:last-child,.sc-table tr.sc-match-b td:last-child{border-right:3px solid #9b752d!important}
-.sc-match-tag{display:inline-block;font-size:8.5px;font-weight:800;text-transform:uppercase;letter-spacing:.04em;color:#8a6a2e;background:#f2ead8;border:1px solid #d5c39a;border-radius:4px;padding:0 4px;margin-left:4px;vertical-align:middle}
-
-.sc-table tr.sc-write td.sc-dim-cell{background:#eceae4!important;color:#8e9892}
-.sc-table tr.sc-seg-hdr th{background:#123d2f;color:#f7e8c4;font-size:9px;letter-spacing:.04em;text-transform:uppercase;padding:3px 2px;border-bottom:2px solid var(--gold)}
-.sc-table tr.sc-seg-hdr th.seg-b1{background:#184d3b}
-.sc-table tr.sc-seg-hdr th.seg-b2{background:#1f5e48}
-.sc-table tr.sc-seg-hdr th.seg-b3{background:#276f56}
-.sc-seg-1{background:#fbfaf5!important}
-.sc-seg-2{background:#f3f8f5!important}
-.sc-seg-3{background:#fbf7ed!important}
-.sc-corner-dot{position:absolute;top:2px;left:3px;font-size:9px;font-weight:900;color:#8a6520;line-height:1;pointer-events:none}
-.sc-dot{font-size:10.5px;font-weight:900;color:#9b752d;line-height:1}
-.sc-dot-sub{display:block;font-size:8.5px;color:#52665b;font-weight:700}
-
-.sc-pair-hdr-row td{background:#eef4f0!important;color:#103a2e!important;font-weight:800;font-size:11px;border-top:2px solid #103a2e!important}
-
-.sc-six-card{border-color:#5b7367}
-.sc-six-table tr.sc-six-team-a td{background:#f5f8f6!important;border-top:1.5px solid #6b8578!important;color:#1b362b}
-.sc-six-table tr.sc-six-team-a td.tot-col{background:#eef3f0!important;font-weight:800}
-.sc-six-table tr.sc-six-team-b td{background:#fbf8f1!important;border-top:1.5px solid #b59a63!important;color:#4a3916}
-.sc-six-table tr.sc-six-team-b td.tot-col{background:#f5efe2!important;font-weight:800}
-.sc-six-table tr.sc-six-ind-a td{background:#fcfdfb}
-.sc-six-table tr.sc-six-ind-b td{background:#fdfbf6}
-.sc-six-table tr.sc-six-ind-a td.sc-dim-cell,.sc-six-table tr.sc-six-ind-b td.sc-dim-cell{background:#f0eee8!important}
-.sc-six-table tr.sc-six-ind-a td.sc-seg-3{background:#f7faf8!important}
-.sc-six-table tr.sc-six-ind-b td.sc-seg-3{background:#fbf8f0!important}
-.sc-two-line-hdr{display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.1;gap:1px}
-.sc-two-line-hdr span{font-size:8px;font-weight:800}
-.sc-two-line-hdr b{font-size:8.5px;font-weight:900}
-
-.sc-six-table tr.sc-six-ind-a td.sc-dim-cell,.sc-six-table tr.sc-six-ind-b td.sc-dim-cell{
-  background-color:#efede6!important;
-  background-image:repeating-linear-gradient(135deg,rgba(90,108,98,.26) 0px,rgba(90,108,98,.26) 1.2px,transparent 1.2px,transparent 5.5px)!important;
-}
-@media print{
-  .scorecards-view .sc-six-table tr.sc-six-ind-a td.sc-dim-cell,
-  .scorecards-view .sc-six-table tr.sc-six-ind-b td.sc-dim-cell{
-    background-color:#eceae2!important;
-    background-image:repeating-linear-gradient(135deg,rgba(60,75,68,.32) 0px,rgba(60,75,68,.32) 1.2px,transparent 1.2px,transparent 5.5px)!important;
-    -webkit-print-color-adjust:exact;print-color-adjust:exact;
+  :root {
+    --forest: #153b29;
+    --forest-2: #1f523a;
+    --gold: #b88b2a;
+    --gold-soft: #f6efe0;
+    --bg: #f4f5f2;
+    --card: #ffffff;
+    --ink: #17201c;
+    --muted: #5b6961;
+    --line: #d8ded9;
+    --ok: #1b6b3a;
+    --warn: #9a5b13;
+    --danger: #a12622;
+    --radius: 10px;
   }
-}
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    font-size: 14px;
+    line-height: 1.45;
+  }
 
-.hole-btn{display:inline-flex;align-items:center;gap:4px;padding:4px 9px;border-radius:7px;border:1.5px solid #cbbda3;background:#fff;color:var(--forest);font-size:12px;font-weight:700;cursor:pointer;margin:2px 4px 2px 0}
-.hole-btn:hover{border-color:var(--forest2);background:#f5efe0}
-.hole-btn.picked{background:var(--forest);border-color:var(--forest);color:#fff5e0}
-.snap-box{background:#fbf8f0;border:1px solid #dfd3bc;border-radius:9px;padding:9px 12px;margin-top:10px}
-.snap-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:6px}
-.snap-item{display:inline-flex;align-items:center;gap:6px;background:#fff;border:1px solid #d5c7ab;border-radius:7px;padding:4px 8px;font-size:12px}
-.sc-scramble-roster{font-size:12px;color:#103a2e;padding:6px 10px;background:#faf6eb;border:1px solid #d5c6a5;border-radius:7px;margin-bottom:8px}
+  /* Top Header */
+  .topbar {
+    background: var(--forest);
+    color: #fff;
+    padding: 12px 20px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    border-bottom: 3px solid var(--gold);
+    position: sticky;
+    top: 0;
+    z-index: 30;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .brand-badge {
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+    background: var(--gold);
+    color: var(--forest);
+    font-weight: 900;
+    font-size: 13px;
+    display: grid;
+    place-items: center;
+    letter-spacing: 0.5px;
+    flex-shrink: 0;
+  }
+  .brand h1 {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 800;
+    letter-spacing: 0.2px;
+  }
+  .brand .meta-sub {
+    font-size: 12px;
+    color: #d6e3dc;
+  }
 
-.sc-footer-box{margin-top:8px;background:#f7f3e8;border:1px solid #d5c6a5;border-left:4px solid var(--gold);border-radius:7px;padding:7px 10px;font-size:11.5px;color:#1b2f26}
-.sc-footer-line{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;padding:2px 0}
-.sc-sig-line{min-width:210px;border-bottom:1px solid #4c6157;padding-bottom:2px;font-size:11px;color:#3c4f46}
+  .header-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+  }
 
-@media(max-width:1100px){
-  .rot-strip{grid-template-columns:1fr 1fr}
-}
-@media(max-width:960px){
-  .rot-strip{grid-template-columns:1fr}
-  .grid2{grid-template-columns:1fr}
-  .pair-row{grid-template-columns:1fr}
-}
+  /* Status Pill */
+  .status-pill {
+    border: 1px solid rgba(255,255,255,0.28);
+    background: rgba(255,255,255,0.12);
+    color: #fff;
+    padding: 6px 12px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 800;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: background 0.15s ease, transform 0.1s ease;
+  }
+  .status-pill:hover { background: rgba(255,255,255,0.2); }
+  .status-pill.is-published {
+    background: #1f7a44;
+    border-color: #6ee79c;
+    color: #ffffff;
+  }
+  .status-pill.is-draft {
+    background: rgba(184, 139, 42, 0.22);
+    border-color: #e3bc65;
+    color: #fde9b4;
+  }
 
-@page{size:landscape;margin:0.35in}
-@media print{
-  body{background:#fff;color:#000;font-size:11pt}
-  .hero,.sync-bar,.rot-strip,.pace-bar,.nav,.no-print{display:none!important}
-  .rider-slot:not(.is-driver) .driver-btn{display:none!important}
-  .rider-slot.is-driver{border:1.8px solid #000!important;border-radius:8px!important;background:#f5f5f5!important;padding:3px 9px!important;margin-right:8px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
-  .driver-btn.on{border:1.5px solid #000!important;border-radius:999px!important;background:#fff!important;color:#000!important;padding:1px 7px!important;font-weight:800;font-size:10.5pt}
-  .wrap{max-width:none;padding:0;margin:0}
-  .panel{border:none;box-shadow:none;padding:0;margin:0 0 14px}
-  .card,.room-card,.side-panel{break-inside:avoid;page-break-inside:avoid;border:1px solid #999;background:#fff}
-  .print-header{display:block!important;margin-bottom:8px;border-bottom:2px solid #000;padding-bottom:5px;font-size:13.5pt;font-weight:800}
-  .tee-brand{-webkit-print-color-adjust:exact;print-color-adjust:exact}
-  .table-wrap{overflow:visible!important}
-  .scorecards-view .sc-card{width:100%;max-width:100%;border:1.5px solid #103a2e;border-radius:6px;padding:6px 8px;margin-bottom:10px;background:#fff!important;box-shadow:none;break-inside:avoid;page-break-inside:avoid}
-  .scorecards-view .sc-top{background:#103a2e!important;color:#faf5e9!important;border-bottom:2px solid #c7a765!important;padding:5px 10px;margin-bottom:6px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
-  .scorecards-view .sc-table{width:100%!important;font-size:8.5pt;table-layout:fixed}
-  .scorecards-view .sc-table th,.scorecards-view .sc-table td{border:1px solid #2b3e35!important;padding:2px 1px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
-  .scorecards-view .sc-table th.lbl-col,.scorecards-view .sc-table td.lbl-col{width:118px;padding-left:4px;padding-right:4px;font-size:8.5pt}
-  .scorecards-view .sc-table th.tot-col,.scorecards-view .sc-table td.tot-col{width:28px;font-size:8.5pt;background:#f3ede0!important;color:#103a2e!important}
-  .scorecards-view .sc-table tr.sc-par-row td{font-size:11.5pt;font-weight:900;background:#f7efe0!important;color:#103a2e!important}
-  .scorecards-view .sc-table th.is-ld,.scorecards-view .sc-table td.col-ld{border-left:2px solid #184938!important;border-right:2px solid #184938!important}
-  .scorecards-view .sc-table th.is-ld{border-top:2.5px solid #184938!important;background:#f2f6f4!important;color:#103a2e!important;padding-top:13px!important}
-  .scorecards-view .sc-table tr:last-child td.col-ld{border-bottom:2px solid #184938!important}
-  .scorecards-view .sc-table th.is-ctp,.scorecards-view .sc-table td.col-ctp{border-left:2px solid #9b752d!important;border-right:2px solid #9b752d!important}
-  .scorecards-view .sc-table th.is-ctp{border-top:2.5px solid #9b752d!important;background:#fbf7ee!important;color:#6e4c0e!important;padding-top:13px!important}
-  .scorecards-view .sc-table tr:last-child td.col-ctp{border-bottom:2px solid #9b752d!important}
-  .scorecards-view .sc-status-line td{height:18px!important;background:#faf8f2!important}
+  /* Buttons & Inputs */
+  .btn {
+    border: 1px solid var(--line);
+    background: #fff;
+    color: var(--ink);
+    padding: 7px 12px;
+    border-radius: 7px;
+    font-size: 12.5px;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: all 0.14s ease;
+  }
+  .btn:hover { background: #f0f3f1; border-color: #bcc6c0; }
+  .btn.sm { padding: 4px 9px; font-size: 11.5px; border-radius: 6px; }
+  .btn.primary {
+    background: var(--gold);
+    border-color: var(--gold);
+    color: #14221b;
+    font-weight: 800;
+  }
+  .btn.primary:hover { background: #c99a34; border-color: #c99a34; }
+  .btn.save-top {
+    background: #22864a;
+    border-color: #34a862;
+    color: #fff;
+    padding: 8px 14px;
+    font-size: 13px;
+    font-weight: 800;
+  }
+  .btn.save-top:hover { background: #1c703e; }
+  .btn.save-top.dirty {
+    box-shadow: 0 0 0 2px #f5c451;
+  }
+  .btn.danger {
+    background: #fff5f5;
+    border-color: #e6b8b6;
+    color: var(--danger);
+  }
+  .btn.danger:hover { background: #fde8e8; }
+  .btn.ghost-light {
+    background: rgba(255,255,255,0.1);
+    border-color: rgba(255,255,255,0.25);
+    color: #fff;
+  }
+  .btn.ghost-light:hover { background: rgba(255,255,255,0.2); }
 
-  .scorecards-view .sc-table tr.sc-match-a td{border-top:2px solid #103a2e!important}
-  .scorecards-view .sc-table tr.sc-match-b td{border-bottom:2px solid #103a2e!important}
-  .scorecards-view .sc-table tr.sc-match-a td.lbl-col,.scorecards-view .sc-table tr.sc-match-b td.lbl-col{border-left:3px solid #9b752d!important}
-  .scorecards-view .sc-table tr.sc-match-a td:last-child,.scorecards-view .sc-table tr.sc-match-b td:last-child{border-right:3px solid #9b752d!important}
+  .input, .select {
+    border: 1px solid var(--line);
+    background: #fff;
+    color: var(--ink);
+    border-radius: 6px;
+    padding: 6px 9px;
+    font-size: 12.5px;
+  }
+  .input.sm, .select.sm { padding: 4px 7px; font-size: 12px; }
+  .ctr { text-align: center; }
 
-  .scorecards-view .sc-table tr.sc-write td{height:22px;background:#fff!important}
-  .scorecards-view .sc-table tr.sc-write td.sc-dim-cell{background:#e7e5df!important;color:#7d8781!important}
-  .scorecards-view .sc-table tr.sc-seg-hdr th{background:#174635!important;color:#f7e8c4!important;font-size:8pt;-webkit-print-color-adjust:exact;print-color-adjust:exact}
-  .scorecards-view .sc-table th.tot-col,.scorecards-view .sc-table td.tot-col{background:#f3ede0!important;color:#103a2e!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
-  .scorecards-view .sc-footer-box{background:#f9f5eb!important;border:1px solid #b8a57d;border-left:4px solid #9b752d;-webkit-print-color-adjust:exact;print-color-adjust:exact}
-  .cart-sheet-view table{font-size:12.5pt}
-  .cart-sheet-view th,.cart-sheet-view td{padding:8px 10px;font-size:12.5pt}
-  .cart-sheet-view th{background:#eee!important;color:#000!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
-  table:not(.cart-sheet-view table){font-size:10pt}
-  th:not(.cart-sheet-view th){background:#eee!important;color:#000!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
-}
-.print-header{display:none}
+  /* Save & Action Utility Strip (Compact) */
+  .utility-bar {
+    max-width: 1360px;
+    margin: 12px auto 0;
+    padding: 8px 16px;
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .utility-left {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+  }
+  .sync-status {
+    font-size: 12px;
+    color: var(--muted);
+    font-weight: 600;
+  }
+  .sync-status b { color: var(--ink); }
+
+  /* Collapsible Settings Drawer */
+  .settings-drawer {
+    max-width: 1360px;
+    margin: 8px auto 0;
+    background: #fff;
+    border: 1px solid var(--line);
+    border-left: 4px solid var(--gold);
+    border-radius: var(--radius);
+    padding: 14px 16px;
+    display: none;
+  }
+  .settings-drawer.open { display: block; }
+  .settings-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 12px;
+    margin-bottom: 12px;
+  }
+  .field-group label {
+    display: block;
+    font-size: 11px;
+    font-weight: 800;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 4px;
+    letter-spacing: 0.3px;
+  }
+  .field-group input { width: 100%; }
+  .settings-footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding-top: 10px;
+    border-top: 1px solid #ebefec;
+  }
+
+  /* Navigation Tabs */
+  .nav-wrap {
+    max-width: 1360px;
+    margin: 10px auto 0;
+    padding: 0 16px;
+  }
+  .tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .tab-btn {
+    border: 1px solid var(--line);
+    background: #fff;
+    color: var(--muted);
+    padding: 7px 12px;
+    border-radius: 8px;
+    font-size: 12.5px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .tab-btn:hover { color: var(--ink); background: #eef2ef; }
+  .tab-btn.active {
+    background: var(--forest);
+    border-color: var(--forest);
+    color: #fff;
+  }
+
+  /* Main Container */
+  .container {
+    max-width: 1360px;
+    margin: 12px auto 36px;
+    padding: 0 16px;
+  }
+  .panel {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 16px 18px;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.03);
+  }
+  .panel-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 14px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #e6eae7;
+  }
+  .panel-head h2 { margin: 0; font-size: 17px; color: var(--forest); }
+  .panel-head .sub { margin: 3px 0 0; font-size: 12.5px; color: var(--muted); }
+
+  /* Stats & Alerts */
+  .stats-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+  .stat-chip {
+    background: #f5f7f6;
+    border: 1px solid var(--line);
+    border-radius: 7px;
+    padding: 5px 10px;
+    font-size: 12px;
+    color: var(--muted);
+  }
+  .stat-chip b { color: var(--ink); }
+
+  .alert {
+    padding: 9px 12px;
+    border-radius: 8px;
+    font-size: 12.5px;
+    margin-bottom: 12px;
+    border: 1px solid transparent;
+  }
+  .alert.warn {
+    background: #fdf6e7;
+    border-color: #ecd095;
+    color: var(--warn);
+  }
+  .alert.ok {
+    background: #edf7f0;
+    border-color: #b7dfc4;
+    color: var(--ok);
+  }
+
+  /* Tables & Sortable Headers */
+  .table-wrap { overflow-x: auto; }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12.5px;
+  }
+  th, td {
+    padding: 7px 8px;
+    border-bottom: 1px solid #e6eae7;
+    text-align: left;
+    vertical-align: middle;
+  }
+  th {
+    background: #f6f8f7;
+    font-size: 11.5px;
+    font-weight: 800;
+    color: #36453e;
+    white-space: nowrap;
+  }
+  th.sortable {
+    cursor: pointer;
+    user-select: none;
+  }
+  th.sortable:hover {
+    background: #e9efec;
+    color: var(--forest);
+  }
+  .sort-ind {
+    margin-left: 4px;
+    font-size: 10px;
+    opacity: 0.75;
+  }
+  tr.row-maybe td { background: #fffdf5; }
+  tr.row-out td { background: #f9fafa; color: #74827b; }
+  tr.row-blank td { background: #fcfdfb; }
+
+  .out-roster-box {
+    margin-top: 16px;
+    padding-top: 12px;
+    border-top: 2px dashed #d5dcd7;
+  }
+  .out-roster-title {
+    font-size: 13px;
+    font-weight: 800;
+    color: var(--forest);
+    margin-bottom: 8px;
+  }
+
+  /* Grid Cards for Rounds, Lodging, Carts, Tee Sheet */
+  .grid2 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+    gap: 12px;
+  }
+  .grid3 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 12px;
+  }
+  .side-panel, .group-card {
+    border: 1px solid var(--line);
+    border-radius: 9px;
+    padding: 11px 12px;
+    background: #fcfdfb;
+  }
+  .side-head, .card-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    font-weight: 800;
+    font-size: 13px;
+    color: var(--forest);
+    margin-bottom: 8px;
+  }
+  .pair-row {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+    margin-bottom: 6px;
+    flex-wrap: wrap;
+  }
+  .singles-box {
+    background: #f5f7f6;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 9px 12px;
+    font-size: 12px;
+  }
+  .badge {
+    display: inline-block;
+    padding: 2px 7px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 700;
+    background: #e6ece8;
+    color: #26362e;
+  }
+  .badge.warn { background: #fbe9c2; color: #874e0b; }
+  .badge.ok { background: #d5f0de; color: #165c31; }
+
+  /* Modal Pop-Ups */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 24, 19, 0.55);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    z-index: 60;
+  }
+  .modal-backdrop.open { display: flex; }
+  .modal-card {
+    background: #fff;
+    border-radius: 12px;
+    border: 1px solid var(--line);
+    max-width: 640px;
+    width: 100%;
+    max-height: 88vh;
+    overflow-y: auto;
+    box-shadow: 0 14px 36px rgba(0,0,0,0.22);
+  }
+  .modal-head {
+    background: var(--forest);
+    color: #fff;
+    padding: 12px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .modal-head h3 { margin: 0; font-size: 15px; }
+  .modal-body { padding: 16px; }
+  .modal-foot {
+    padding: 12px 16px;
+    border-top: 1px solid #e6eae7;
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+  }
+  .modal-row {
+    display: grid;
+    grid-template-columns: 140px 1fr 1fr;
+    gap: 8px;
+    align-items: center;
+    margin-bottom: 10px;
+  }
+  @media (max-width: 600px) {
+    .modal-row { grid-template-columns: 1fr; }
+  }
+
+  /* Scorecard Print Preview */
+  .scorecard {
+    border: 2px solid var(--forest);
+    border-radius: 8px;
+    padding: 10px 12px;
+    margin-bottom: 14px;
+    background: #fff;
+  }
+  .sc-head {
+    display: flex;
+    justify-content: space-between;
+    font-weight: 800;
+    color: var(--forest);
+    border-bottom: 1px solid var(--line);
+    padding-bottom: 5px;
+    margin-bottom: 8px;
+    font-size: 13px;
+  }
+  .sc-grid th, .sc-grid td {
+    padding: 4px 5px;
+    font-size: 11px;
+    text-align: center;
+    border: 1px solid #cfd8d2;
+  }
+  .sc-grid td.left { text-align: left; font-weight: 700; }
+
+  @media print {
+    .topbar, .utility-bar, .settings-drawer, .nav-wrap, .no-print, .modal-backdrop { display: none !important; }
+    body { background: #fff; }
+    .container { max-width: 100%; margin: 0; padding: 0; }
+    .panel { border: none; box-shadow: none; padding: 0; }
+  }
 </style>
 </head>
 <body>
-<header class="hero">
-  <div class="hero-inner">
+
+<header class="topbar">
+  <div class="brand">
+    <div class="brand-badge">MAPC</div>
     <div>
-      <div class="kicker">MAPC XV (2027) · Commissioner Setup</div>
       <h1>MAPC Setup Studio</h1>
-      <p class="hero-sub">Thu–Sat courses &amp; tees · Round start &amp; interval spacing · Group reordering · Sortable HCPs · Repeat-minimizing draws · LD/CTP par reference · Cart &amp; Tee Sheets</p>
+      <div class="meta-sub" id="header-meta">Penn National Golf Club · Roster, Rounds, Lodging, Carts &amp; Scorecards</div>
     </div>
-    <div class="status-bar">
-      <div id="pub-pill" class="pill draft"><span class="dot"></span><span id="pub-label">DRAFT (PRIVATE)</span></div>
-      <button id="toggle-cup-btn" class="btn outline sm">Shotgun Cup: YES</button>
-      <button id="toggle-pub-btn" class="btn gold sm">Flip to PUBLISHED</button>
-      <button id="toggle-settings-btn" class="btn outline sm">⚙ Settings</button>
-    </div>
+  </div>
+
+  <div class="header-actions">
+    <button id="publish-pill-btn" class="status-pill is-draft" title="Click to toggle Published / Draft status">
+      <span id="publish-pill-text">DRAFT (private)</span>
+    </button>
+    <button id="open-courses-modal-btn" class="btn ghost-light sm">⛳ Edit Courses / Tees</button>
+    <button id="open-times-modal-btn" class="btn ghost-light sm">⏱ Edit Tee Times</button>
+    <button id="toggle-settings-btn" class="btn ghost-light sm">⚙ Settings</button>
   </div>
 </header>
 
-<div class="wrap">
-  <div id="sync-drawer" class="sync-bar" style="display:none">
-    <label class="url-in">Master Sheet Apps Script URL (/exec)
-      <input id="api-url-in" class="input sm" placeholder="https://script.google.com/macros/s/.../exec">
-    </label>
-    <label>Commissioner PIN
-      <input id="api-pin-in" type="password" class="input sm" style="width:92px" placeholder="2027">
-    </label>
-    <button id="btn-load" class="btn outline sm">Load Sheet</button>
-    <button id="btn-sync" class="btn sm">Sync to Sheet</button>
-    <button id="btn-export" class="btn outline sm">Export JSON</button>
-    <button id="btn-reset" class="btn danger sm">Reset Sample</button>
-    <span id="sync-msg" class="sync-msg">Saved locally</span>
+<div class="utility-bar">
+  <div class="utility-left">
+    <button id="top-save-changes-btn" class="btn save-top">💾 Save Changes</button>
+    <span class="sync-status" id="sync-status-label">Ready · <b>Auto-saved locally</b></span>
   </div>
+  <div class="utility-left" id="round-summary-pills"></div>
+</div>
 
-  <div class="rot-strip" id="rot-strip"></div>
-  <div class="pace-bar" id="pace-bar"></div>
+<section id="settings-drawer" class="settings-drawer" aria-label="Studio Settings">
+  <div class="settings-grid">
+    <div class="field-group">
+      <label for="api-url-input">Apps Script Web App URL (/exec)</label>
+      <input id="api-url-input" class="input sm" type="text" placeholder="https://script.google.com/macros/s/.../exec">
+    </div>
+    <div class="field-group">
+      <label for="pin-input">Commissioner PIN</label>
+      <input id="pin-input" class="input sm" type="password" placeholder="PIN">
+    </div>
+    <div class="field-group">
+      <label for="tournament-name-input">Tournament Title</label>
+      <input id="tournament-name-input" class="input sm" type="text" placeholder="MAPC XV (2027)">
+    </div>
+  </div>
+  <div class="settings-footer">
+    <div style="display:flex;flex-wrap:wrap;gap:8px">
+      <button id="load-sheet-btn" class="btn sm">⬇ Load Sheet</button>
+      <button id="sync-sheet-btn" class="btn primary sm">☁ Sync to Sheet</button>
+      <button id="export-json-btn" class="btn sm">📤 Export JSON</button>
+      <button id="import-json-btn" class="btn sm">📥 Import JSON</button>
+      <input id="import-json-file" type="file" accept=".json,application/json" style="display:none">
+    </div>
+    <button id="reset-demo-btn" class="btn danger sm">↺ Reset Sample Data</button>
+  </div>
+</section>
 
-  <nav class="nav" aria-label="Studio Sections">
-    <button class="on" data-tab="roster">1. Roster &amp; Logistics</button>
-    <button data-tab="hcps">2. Handicap Prep</button>
-    <button data-tab="thursday">3. Thursday</button>
-    <button data-tab="six">4. Six Shooter (Fri AM)</button>
-    <button data-tab="scramble">5. Scramble (Fri PM)</button>
-    <button data-tab="saturday">6. Saturday</button>
-    <button data-tab="contests">7. LD / CTP</button>
-    <button data-tab="lodging">8. Lodging</button>
-    <button data-tab="carts">9. Cart Sheet</button>
-    <button data-tab="teesheet">10. Tee Sheet</button>
-    <button data-tab="scorecards">11. Scorecards</button>
-  </nav>
+<div class="nav-wrap">
+  <nav class="tabs" id="main-tabs"></nav>
+</div>
 
-  <main id="app"></main>
+<main class="container">
+  <div id="app"></div>
+</main>
+
+<!-- Modal 1: Edit Courses / Tees -->
+<div id="courses-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="courses-modal-title">
+  <div class="modal-card">
+    <div class="modal-head">
+      <h3 id="courses-modal-title">Edit Courses &amp; Tees</h3>
+      <button id="close-courses-modal" class="btn ghost-light sm">✕</button>
+    </div>
+    <div class="modal-body" id="courses-modal-body"></div>
+    <div class="modal-foot">
+      <button id="done-courses-modal" class="btn primary sm">Done</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal 2: Edit Tee Times & Spacing -->
+<div id="times-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="times-modal-title">
+  <div class="modal-card">
+    <div class="modal-head">
+      <h3 id="times-modal-title">Edit Round Tee Times &amp; Spacing</h3>
+      <button id="close-times-modal" class="btn ghost-light sm">✕</button>
+    </div>
+    <div class="modal-body" id="times-modal-body"></div>
+    <div class="modal-foot">
+      <button id="done-times-modal" class="btn primary sm">Done</button>
+    </div>
+  </div>
 </div>
 
 <script>
-const DEFAULT_API_URL = "";
+const STORAGE_KEY = "mapc_2027_studio_v8";
 
 const COURSES = {
   "Founders": {
-    par: [4,5,3,4,4,4,5,4,3, 5,4,4,3,5,4,4,3,4],
-    si:  [17,5,13,9,7,1,11,3,15, 14,12,6,18,2,10,4,16,8],
-    tees: ["Dark Green", "Blue", "Drk Green / Grey", "Grey"],
-    defaultTee: "Dark Green"
+    tees: {
+      "Dark Green": { ratingSlope: "72.4 / 131", par: [4,5,3,4,4,3,4,5,4, 4,3,4,5,4,3,4,4,5], si: [7,13,17,3,11,15,5,1,9, 8,16,12,2,6,18,10,14,4] },
+      "Blue":       { ratingSlope: "70.6 / 127", par: [4,5,3,4,4,3,4,5,4, 4,3,4,5,4,3,4,4,5], si: [7,13,17,3,11,15,5,1,9, 8,16,12,2,6,18,10,14,4] },
+      "White":      { ratingSlope: "68.5 / 121", par: [4,5,3,4,4,3,4,5,4, 4,3,4,5,4,3,4,4,5], si: [7,13,17,3,11,15,5,1,9, 8,16,12,2,6,18,10,14,4] }
+    }
   },
   "Iron Forge": {
-    par: [5,4,3,4,4,3,5,4,4, 4,5,4,3,4,4,3,5,4],
-    si:  [13,3,7,1,15,11,17,5,9, 4,16,18,12,14,6,2,10,8],
-    tees: ["White", "Blue", "Black", "Gold", "Gold / Red"],
-    defaultTee: "White"
+    tees: {
+      "White":      { ratingSlope: "71.8 / 129", par: [4,4,3,5,4,3,4,4,5, 4,3,4,5,3,4,4,5,4], si: [9,5,17,1,11,15,7,3,13, 8,16,10,2,18,6,12,4,14] },
+      "Blue":       { ratingSlope: "73.2 / 134", par: [4,4,3,5,4,3,4,4,5, 4,3,4,5,3,4,4,5,4], si: [9,5,17,1,11,15,7,3,13, 8,16,10,2,18,6,12,4,14] },
+      "Gold":       { ratingSlope: "69.1 / 123", par: [4,4,3,5,4,3,4,4,5, 4,3,4,5,3,4,4,5,4], si: [9,5,17,1,11,15,7,3,13, 8,16,10,2,18,6,12,4,14] }
+    }
   }
 };
 
-function parseTimeMinutes(str) {
-  if (!str) return null;
-  const m = String(str).trim().match(/^(\d{1,2}):(\d{2})\s*(AM|PM)?$/i);
-  if (!m) return null;
-  let hh = Number(m[1]), mm = Number(m[2]);
-  const ap = (m[3] || "").toUpperCase();
-  if (ap === "PM" && hh < 12) hh += 12;
-  if (ap === "AM" && hh === 12) hh = 0;
-  if (!ap && hh >= 1 && hh <= 5) hh += 12;
-  return hh * 60 + mm;
-}
+const ROUND_KEYS = [
+  { key: "thu", label: "Thursday Warm-Up" },
+  { key: "six", label: "Fri AM · Six Shooter" },
+  { key: "scramble", label: "Fri PM · Scramble" },
+  { key: "saturday", label: "Saturday Singles" }
+];
 
-function fmtMins(mins) {
-  if (mins === null || mins === undefined || Number.isNaN(mins)) return "";
-  const wrapped = ((mins % 1440) + 1440) % 1440;
-  const hh = Math.floor(wrapped / 60), mm = wrapped % 60;
-  const ap = hh >= 12 ? "PM" : "AM";
-  const h12 = hh % 12 === 0 ? 12 : hh % 12;
-  return `${h12}:${String(mm).padStart(2, "0")} ${ap}`;
-}
-
-function makeSeedState() {
-  const seedRoster = [
-    ["Matt Schneider",1,1,"Team A","Player","Thu Playing","Paid","GHIN 1.2",""],
-    ["Kenny Kasmir",1,1,"Team B","Player","Thu Playing","Paid","Grint 1.8",""],
-    ["Rob McGeehan",3,3,"Team B","Player","Thu Playing","Paid","GHIN 3.1",""],
-    ["Chris Scott",5,5,"Team B","Player","Thu Playing","Paid","Grint 5.4",""],
-    ["TJ Guenthner",6,6,"Team A","Player","Thu Playing","Paid","GHIN 6.0",""],
-    ["Tim Doane",8,8,"Team A","Player","Thu Playing","Paid","Grint 8.2",""],
-    ["Tahir Ali",9,9,"Team B","Player","Thu Playing","Paid","GHIN 9.5",""],
-    ["Spiro Tsianakas",11,11,"Team B","Player","Thu Playing","Paid","Grint (2 scores)","Only 2 scores in Grint"],
-    ["Alex Brown",12,12,"Team A","Player","Thu Playing","Paid","",""],
-    ["Zach Hylton",12,12,"Team A","Player","Thu Playing","Paid","",""],
-    ["Claude Fernandes",12,12,"Team B","Player","Fri AM","Paid","",""],
-    ["Brian Coutu",14,14,"Team B","Player","Thu Playing","Paid","",""],
-    ["Jeff Koger",15,15,"Team A","Player","Thu Playing","Paid","",""],
-    ["Dave Brock",15,15,"Team B","Player","Fri AM","Paid","",""],
-    ["Mike Siegrist",16,16,"Team A","Player","Thu Playing","Paid","",""],
-    ["JJ Pedder",16,16,"Team A","Player","Thu Playing","Paid","",""],
-    ["Drew Culver",17,17,"Team B","Player","Thu Playing","Paid","",""],
-    ["Andy Cole",17,17,"Team B","Player","Thu Playing","Paid","",""],
-    ["Jack Hagan",18,18,"Team B","Player","Thu Playing","Paid","",""],
-    ["Jim Smith",19,19,"Team A","Player","Fri AM","Unpaid","",""],
-    ["Chris Coutu",19,19,"Team B","Player","Thu Playing","Paid","",""],
-    ["Ryan Milford",20,20,"Team A","Player","Fri AM","Paid","",""],
-    ["Nick Colferai",20,20,"Team A","Player","Thu Playing","Paid","",""],
-    ["Sean Hagan",22,22,"Team B","Player","Thu Playing","Paid","",""],
-    ["Daniel Bryan",22,22,"Team B","Player","Thu Playing","Paid","",""],
-    ["DR Page",24,24,"Team B","Player","Thu Playing","Paid","",""],
-    ["Andy Monahan",26,26,"Team A","Player","Thu Playing","Paid","",""],
-    ["Justin DeVault",26,26,"Team A","Player","Fri AM","Unpaid","",""],
-    ["Lucas Georgiou",26,26,"Team B","Player","Thu Playing","Paid","",""],
-    ["Joey Graninger",30,30,"Team A","Player","Thu Playing","Paid","",""],
-    ["Eddie Heppes",30,30,"Team A","Player","Fri AM","Paid","",""],
-    ["Tim Neal",36,36,"Team A","Player","Thu Playing","Paid","",""]
-  ].map((r, i) => ({
-    slot: i+1, name: r[0], hcp: r[1], prevHcp: r[2], cupSide: r[3],
-    role: r[4], arrival: r[5], deposit: r[6],
-    ghinGrint: r[7], hcpNote: r[8], status: "In"
-  }));
-
-  const thursday = [
-    { group: 1, players: ["Matt Schneider", "JJ Pedder", "Jack Hagan", ""] },
-    { group: 2, players: ["Kenny Kasmir", "Mike Siegrist", "Alex Brown", "Nick Colferai"] },
-    { group: 3, players: ["TJ Guenthner", "Tahir Ali", "DR Page", "Lucas Georgiou"] },
-    { group: 4, players: ["Jeff Koger", "Chris Coutu", "Drew Culver", "Tim Neal"] }
+function defaultState() {
+  const sampleNames = [
+    "Andy Monahan","Sean Kelley","Matt Reilly","Kenny Walsh","DR Miller","Chris Boyd",
+    "Pat Donovan","Mike Gallagher","Dave Callahan","Tom Murphy","Kevin Ryan","Brian Foley",
+    "Dan Sullivan","Steve Quinn","Greg Burke","Joe Lynch","Tim Kane","Paul Daly",
+    "Mark Nolan","Ryan Gill","Jeff Hayes","Nick Powers","Sam Ward","Luke Barry",
+    "Eric Shea","Colin Reid","Pete Mann","Ross Flynn","Jake Moss","Ian Vance",
+    "Neal Kerr","Zach Cole"
   ];
-
-  const seedSix = [
-    ["Matt Schneider","Jim Smith","Kenny Kasmir","DR Page"],
-    ["TJ Guenthner","Jeff Koger","Spiro Tsianakas","Brian Coutu"],
-    ["Alex Brown","Zach Hylton","Tahir Ali","Chris Coutu"],
-    ["JJ Pedder","Mike Siegrist","Drew Culver","Andy Cole"],
-    ["Tim Doane","Ryan Milford","Claude Fernandes","Jack Hagan"],
-    ["Nick Colferai","Eddie Heppes","Sean Hagan","Daniel Bryan"],
-    ["Justin DeVault","Joey Graninger","Rob McGeehan","Dave Brock"],
-    ["Andy Monahan","Tim Neal","Chris Scott","Lucas Georgiou"]
-  ].map((m, i) => ({ match: i+1, group: i+1, a1: m[0], a2: m[1], b1: m[2], b2: m[3] }));
-
-  const seedScramble = [
-    [1,"Team A",["Matt Schneider","Alex Brown","Ryan Milford","Andy Monahan"]],
-    [1,"Team B",["Kenny Kasmir","Tahir Ali","Dave Brock","Sean Hagan"]],
-    [2,"Team A",["TJ Guenthner","Zach Hylton","Mike Siegrist","Joey Graninger"]],
-    [2,"Team B",["Rob McGeehan","Drew Culver","Jack Hagan","Lucas Georgiou"]],
-    [3,"Team A",["Tim Doane","Jeff Koger","Jim Smith","Nick Colferai"]],
-    [3,"Team B",["Chris Scott","Brian Coutu","Andy Cole","Daniel Bryan"]],
-    [4,"Team A",["JJ Pedder","Justin DeVault","Eddie Heppes","Tim Neal"]],
-    [4,"Team B",["Spiro Tsianakas","Claude Fernandes","Chris Coutu","DR Page"]]
-  ].map((t, i) => ({ rowOffset: i, group: i+1, match: t[0], cupSide: t[1], players: t[2] }));
-
-  const seedSat = [
-    [1,"Matt Schneider","Kenny Kasmir"],[1,"TJ Guenthner","Rob McGeehan"],
-    [2,"Tim Doane","Chris Scott"],[2,"Alex Brown","Tahir Ali"],
-    [3,"Zach Hylton","Spiro Tsianakas"],[3,"Jeff Koger","Claude Fernandes"],
-    [4,"Mike Siegrist","Brian Coutu"],[4,"JJ Pedder","Dave Brock"],
-    [5,"Jim Smith","Drew Culver"],[5,"Ryan Milford","Andy Cole"],
-    [6,"Nick Colferai","Jack Hagan"],[6,"Justin DeVault","Chris Coutu"],
-    [7,"Andy Monahan","Sean Hagan"],[7,"Joey Graninger","Daniel Bryan"],
-    [8,"Eddie Heppes","DR Page"],[8,"Tim Neal","Lucas Georgiou"]
-  ].map((s, i) => ({ singles: i+1, group: s[0], aName: s[1], bName: s[2] }));
-
-  const lodging = [];
-  for (let b = 1; b <= 2; b++) {
-    for (let fl = 1; fl <= 2; fl++) {
-      for (let rm = 1; rm <= 4; rm++) {
-        lodging.push({ bldg: b, floor: fl, room: rm, thu: ["", ""], fri: ["", "", ""] });
-      }
-    }
-  }
-  lodging[0].thu = ["Andy Monahan", "Chris Coutu"]; lodging[0].fri = ["Andy Monahan", "Chris Coutu", ""];
-  lodging[1].thu = ["TJ Guenthner", "Mike Siegrist"]; lodging[1].fri = ["TJ Guenthner", "Mike Siegrist", ""];
-  lodging[2].thu = ["Matt Schneider", "Alex Brown"]; lodging[2].fri = ["Matt Schneider", "Alex Brown", ""];
-  lodging[3].thu = ["Sean Hagan", "Joey Graninger"]; lodging[3].fri = ["Sean Hagan", "Joey Graninger", "Jim Smith"];
-  lodging[8].thu = ["Tim Neal", ""]; lodging[8].fri = ["Tim Neal", "Justin DeVault", ""];
-
-  const contests = {
-    friPm: [
-      { type: "Long Drive", hole: "4", winner: "" },
-      { type: "Long Drive", hole: "17", winner: "" },
-      { type: "Closest to Pin", hole: "6", winner: "" },
-      { type: "Closest to Pin", hole: "13", winner: "" }
-    ],
-    sat: [
-      { type: "Long Drive", hole: "7", winner: "" },
-      { type: "Long Drive", hole: "10", winner: "" },
-      { type: "Closest to Pin", hole: "3", winner: "" },
-      { type: "Closest to Pin", hole: "17", winner: "" }
-    ]
-  };
-
   return {
+    activeTab: "roster",
+    hasUnsavedChanges: false,
+    lastSavedText: "Not synced yet",
     planningHeadcount: 32,
-    dates: { thu: "Thu 7/8", fri: "Fri 7/9", sat: "Sat 7/10" },
-    teeSchedule: {
-      thu:    { start: "1:10 PM", interval: 9 },
-      friAm:  { start: "7:15 AM", interval: 9 },
-      friPm:  { start: "1:30 PM", interval: 9 },
-      sat:    { start: "7:30 AM", interval: 9 }
-    },
+    apiUrl: "",
+    pin: "2027",
     meta: {
+      name: "MAPC XV (2027)",
       status: "DRAFT",
-      announcement: "Welcome to MAPC XV at Penn National! Check tee times & tee colors before heading to the first tee.",
       rotation: {
-        thu:   { course: "Founders", tee: "Dark Green" },
-        friAm: { course: "Founders", tee: "Dark Green" },
-        friPm: { course: "Iron Forge", tee: "White" },
-        sat:   { course: "Founders", tee: "Dark Green" }
+        thu:      { course: "Iron Forge", tee: "White", startTime: "12:30", intervalMin: 10 },
+        six:      { course: "Founders",   tee: "Dark Green", startTime: "07:15", intervalMin: 8 },
+        scramble: { course: "Iron Forge", tee: "White", startTime: "13:15", intervalMin: 9 },
+        saturday: { course: "Founders",   tee: "Dark Green", startTime: "07:30", intervalMin: 8 }
       }
     },
-    cup: { active: true, teamA: "Team Andy", captainA: "", teamB: "Team Sean", captainB: "" },
-    roster: seedRoster,
-    thursday,
-    six: seedSix,
-    scramble: seedScramble,
-    saturday: seedSat,
-    lodging,
-    contests,
-    drivers: {}
+    cup: {
+      active: true,
+      teamA: "Team Andy",
+      captainA: "Andy Monahan",
+      teamB: "Team Sean",
+      captainB: "Sean Kelley"
+    },
+    roster: sampleNames.map((name, i) => ({
+      slot: i + 1,
+      name,
+      hcp: ((i * 3) % 22) + 2,
+      prevHcp: ((i * 3 + 1) % 22) + 2,
+      cupSide: i % 2 === 0 ? "Team A" : "Team B",
+      role: i === 0 ? "Cup Captain" : (i === 1 ? "Cup Captain" : "Player"),
+      arrival: i < 16 ? "Thu Playing" : (i < 24 ? "Thu Not Playing" : "Fri AM"),
+      deposit: i < 26 ? "Paid" : "Unpaid",
+      ghinGrint: "",
+      hcpNote: "",
+      status: "In",
+      inviteStatus: "Potential"
+    })),
+    six: Array.from({ length: 8 }, (_, i) => ({
+      match: i + 1,
+      a1: sampleNames[i * 4] || "",
+      a2: sampleNames[i * 4 + 1] || "",
+      b1: sampleNames[i * 4 + 2] || "",
+      b2: sampleNames[i * 4 + 3] || ""
+    })),
+    scramble: Array.from({ length: 8 }, (_, i) => ({
+      team: i + 1,
+      cupSide: i % 2 === 0 ? "Team A" : "Team B",
+      players: [
+        sampleNames[i * 4] || "",
+        sampleNames[i * 4 + 1] || "",
+        sampleNames[i * 4 + 2] || "",
+        sampleNames[i * 4 + 3] || ""
+      ]
+    })),
+    saturday: Array.from({ length: 8 }, (_, i) => ({
+      group: i + 1,
+      m1a: sampleNames[i * 4] || "",
+      m1b: sampleNames[i * 4 + 2] || "",
+      m2a: sampleNames[i * 4 + 1] || "",
+      m2b: sampleNames[i * 4 + 3] || ""
+    })),
+    thuGroups: Array.from({ length: 4 }, (_, i) => ({
+      group: i + 1,
+      players: [
+        sampleNames[i * 4] || "",
+        sampleNames[i * 4 + 1] || "",
+        sampleNames[i * 4 + 2] || "",
+        sampleNames[i * 4 + 3] || ""
+      ]
+    })),
+    lodging: {
+      thu: Array.from({ length: 8 }, (_, i) => ({
+        room: `R${i + 1}`,
+        occupants: [sampleNames[i * 2] || "", sampleNames[i * 2 + 1] || ""].filter(Boolean)
+      })),
+      fri: Array.from({ length: 16 }, (_, i) => ({
+        room: `F${i + 1}`,
+        occupants: [sampleNames[i * 2] || "", sampleNames[i * 2 + 1] || ""].filter(Boolean)
+      }))
+    },
+    cartDrivers: {} // key: `${roundKey}_${groupIdx}_${slotIdx}` -> boolean
   };
 }
 
-let STATE = (() => {
+let STATE = loadInitialState();
+
+// Sort state for main Roster and Maybe lists
+const SORT_STATE = {
+  main: { key: null, dir: 1 },
+  maybe: { key: null, dir: 1 }
+};
+
+function loadInitialState() {
   try {
-    const s = localStorage.getItem("mapc_2027_studio_v7");
-    if (s) return JSON.parse(s);
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      return { ...defaultState(), ...parsed, meta: { ...defaultState().meta, ...(parsed.meta || {}) }, cup: { ...defaultState().cup, ...(parsed.cup || {}) } };
+    }
   } catch (e) {}
-  return makeSeedState();
-})();
-
-function ensureStateShape() {
-  if (!STATE.meta) STATE.meta = {};
-  if (!STATE.meta.rotation) STATE.meta.rotation = {};
-  if (!STATE.meta.rotation.thu) STATE.meta.rotation.thu = { course: "Founders", tee: "Dark Green" };
-  if (!STATE.meta.rotation.friAm) STATE.meta.rotation.friAm = { course: "Founders", tee: "Dark Green" };
-  if (!STATE.meta.rotation.friPm) STATE.meta.rotation.friPm = { course: "Iron Forge", tee: "White" };
-  if (!STATE.meta.rotation.sat) STATE.meta.rotation.sat = { course: "Founders", tee: "Dark Green" };
-  (STATE.six || []).forEach((m, i) => { if (!m.group) m.group = m.match || (i + 1); });
-  if (!STATE.drawHistory) STATE.drawHistory = { thu: [], six: [], scramble: [], saturday: [] };
-  if (!STATE.drawSnapshots) STATE.drawSnapshots = { thu: [], six: [], scramble: [], saturday: [] };
-
-}
-ensureStateShape();
-
-let TAB = "roster";
-let HCP_SORT = { key: "slot", dir: "asc" };
-
-const E = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
-
-function saveLocal(msg) {
-  try { localStorage.setItem("mapc_2027_studio_v7", JSON.stringify(STATE)); } catch (e) {}
-  if (msg) document.getElementById("sync-msg").textContent = msg;
+  return defaultState();
 }
 
-function getGroupTeeTime(roundKey, groupIndex0) {
-  const cfg = (STATE.teeSchedule && STATE.teeSchedule[roundKey]) || { start: "7:15 AM", interval: 9 };
-  const base = parseTimeMinutes(cfg.start);
-  if (base === null) return cfg.start || "";
-  const step = Number(cfg.interval) || 0;
-  return fmtMins(base + groupIndex0 * step);
+function E(val) {
+  return String(val ?? "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
 }
 
 function normalizeStatus(raw) {
@@ -607,309 +755,299 @@ function normalizeStatus(raw) {
   return "In";
 }
 
-function getHcp(name) {
-  const p = STATE.roster.find(x => x.name === name);
-  return p ? (Number(p.hcp) || 0) : 0;
+function saveLocal(msg = "Saved locally", markDirty = true) {
+  if (markDirty) STATE.hasUnsavedChanges = true;
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(STATE));
+  } catch (e) {}
+  updateChromeUI(msg);
 }
 
-function activeInPlayers() {
-  return STATE.roster.filter(p => normalizeStatus(p.status) === "In" && p.name);
+function updateChromeUI(statusNote) {
+  document.title = `${STATE.meta.name || "MAPC Setup Studio"} · Setup Studio`;
+  document.querySelector(".brand h1").textContent = STATE.meta.name || "MAPC Setup Studio";
+
+  const pillBtn = document.getElementById("publish-pill-btn");
+  const pillText = document.getElementById("publish-pill-text");
+  const isPub = String(STATE.meta.status || "DRAFT").toUpperCase() === "PUBLISHED";
+  pillBtn.classList.toggle("is-published", isPub);
+  pillBtn.classList.toggle("is-draft", !isPub);
+  pillText.textContent = isPub ? "PUBLISHED (mapc.golf)" : "DRAFT (private)";
+
+  const saveBtn = document.getElementById("top-save-changes-btn");
+  saveBtn.classList.toggle("dirty", !!STATE.hasUnsavedChanges);
+
+  const statusEl = document.getElementById("sync-status-label");
+  const dirtyBadge = STATE.hasUnsavedChanges ? " · <span style='color:#9a5b13'>Unsaved sheet edits</span>" : " · <span style='color:#1b6b3a'>Synced</span>";
+  const detail = statusNote ? E(statusNote) : E(STATE.lastSavedText);
+  statusEl.innerHTML = `${detail}${dirtyBadge}`;
+
+  // Round summary pills in utility bar
+  const pillsHtml = ROUND_KEYS.map(rk => {
+    const cfg = STATE.meta.rotation[rk.key] || {};
+    return `<span class="badge">${E(rk.label)}: ${E(cfg.course || "")} (${E(cfg.tee || "")}) @ ${E(cfg.startTime || "")} / ${E(cfg.intervalMin || 8)}m</span>`;
+  }).join("");
+  document.getElementById("round-summary-pills").innerHTML = pillsHtml;
+
+  // Sync settings inputs if present
+  const apiIn = document.getElementById("api-url-input");
+  const pinIn = document.getElementById("pin-input");
+  const nameIn = document.getElementById("tournament-name-input");
+  if (apiIn && document.activeElement !== apiIn) apiIn.value = STATE.apiUrl || "";
+  if (pinIn && document.activeElement !== pinIn) pinIn.value = STATE.pin || "";
+  if (nameIn && document.activeElement !== nameIn) nameIn.value = STATE.meta.name || "";
 }
 
-function playerOptions(selected, poolFilterFn) {
-  const pool = activeInPlayers().filter(p => !poolFilterFn || poolFilterFn(p));
-  const names = pool.map(p => p.name);
-  if (selected && !names.includes(selected)) names.push(selected);
-  names.sort((a, b) => a.localeCompare(b));
-  let html = `<option value="">— Select Player —</option>`;
-  names.forEach(n => {
-    const h = getHcp(n);
-    html += `<option value="${E(n)}" ${n === selected ? "selected" : ""}>${E(n)} (${h})</option>`;
-  });
-  return html;
+function getActivePlayers() {
+  return STATE.roster
+    .filter(p => normalizeStatus(p.status) === "In" && String(p.name || "").trim())
+    .map(p => p.name.trim());
 }
 
 function renamePlayerEverywhere(oldName, newName) {
-  if (!oldName || !newName || oldName === newName) return;
-  (STATE.thursday || []).forEach(g => {
-    if (Array.isArray(g.players)) g.players = g.players.map(n => n === oldName ? newName : n);
-  });
-  (STATE.six || []).forEach(m => {
+  STATE.six.forEach(m => {
     ["a1","a2","b1","b2"].forEach(k => { if (m[k] === oldName) m[k] = newName; });
   });
-  (STATE.scramble || []).forEach(t => {
-    if (Array.isArray(t.players)) t.players = t.players.map(n => n === oldName ? newName : n);
+  STATE.scramble.forEach(t => {
+    t.players = (t.players || []).map(x => x === oldName ? newName : x);
   });
-  (STATE.saturday || []).forEach(s => {
-    if (s.aName === oldName) s.aName = newName;
-    if (s.bName === oldName) s.bName = newName;
+  STATE.saturday.forEach(g => {
+    ["m1a","m1b","m2a","m2b"].forEach(k => { if (g[k] === oldName) g[k] = newName; });
   });
-  (STATE.lodging || []).forEach(rm => {
-    if (Array.isArray(rm.thu)) rm.thu = rm.thu.map(n => n === oldName ? newName : n);
-    if (Array.isArray(rm.fri)) rm.fri = rm.fri.map(n => n === oldName ? newName : n);
+  STATE.thuGroups.forEach(g => {
+    g.players = (g.players || []).map(x => x === oldName ? newName : x);
   });
-  if (STATE.contests) {
-    ["friPm","sat"].forEach(k => {
-      (STATE.contests[k] || []).forEach(c => { if (c.winner === oldName) c.winner = newName; });
+  ["thu","fri"].forEach(night => {
+    (STATE.lodging[night] || []).forEach(r => {
+      r.occupants = (r.occupants || []).map(x => x === oldName ? newName : x);
     });
+  });
+}
+
+function addMinutesToTime(hhmm, offsetMin) {
+  const parts = String(hhmm || "07:30").split(":");
+  const h = parseInt(parts[0], 10) || 0;
+  const m = parseInt(parts[1], 10) || 0;
+  const total = ((h * 60 + m + (Number(offsetMin) || 0)) % (24 * 60) + (24 * 60)) % (24 * 60);
+  const rh = Math.floor(total / 60);
+  const rm = total % 60;
+  const ampm = rh >= 12 ? "PM" : "AM";
+  const h12 = rh % 12 === 0 ? 12 : rh % 12;
+  return `${h12}:${String(rm).padStart(2, "0")} ${ampm}`;
+}
+
+async function saveChangesToSheet(customPayload = null) {
+  const url = (STATE.apiUrl || "").trim();
+  const pin = (STATE.pin || "").trim();
+  if (!url) {
+    STATE.lastSavedText = "Saved in browser (no Apps Script URL set)";
+    saveLocal("Saved locally (add Apps Script URL in Settings for Sheet sync)", false);
+    return;
+  }
+  const statusEl = document.getElementById("sync-status-label");
+  statusEl.innerHTML = "Saving changes to Master Sheet...";
+  try {
+    const payload = customPayload || {
+      pin,
+      type: "saveDraw",
+      draw: {
+        meta: STATE.meta,
+        cup: STATE.cup,
+        roster: STATE.roster,
+        six: STATE.six,
+        scramble: STATE.scramble,
+        saturday: STATE.saturday
+      }
+    };
+    const resp = await fetch(url, {
+      method: "POST",
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify(payload)
+    });
+    const data = await resp.json().catch(() => ({ ok: resp.ok }));
+    if (data && data.ok === false) {
+      throw new Error(data.error || "Sync rejected");
+    }
+    const stamp = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+    STATE.lastSavedText = `Saved to Sheet at ${stamp}`;
+    STATE.hasUnsavedChanges = false;
+    saveLocal(`Saved to Sheet at ${stamp}`, false);
+  } catch (err) {
+    STATE.lastSavedText = `Sheet sync error (${err.message || "check URL/PIN"})`;
+    saveLocal(`Local save OK · Sheet sync failed: ${err.message || "check URL/PIN"}`, true);
   }
 }
 
-function clearPlayerInThursday(name) {
-  if (!name) return;
-  STATE.thursday.forEach(g => { g.players = (g.players || []).map(p => p === name ? "" : p); });
-}
-function clearPlayerInSix(name) {
-  if (!name) return;
-  STATE.six.forEach(m => { ["a1","a2","b1","b2"].forEach(k => { if (m[k] === name) m[k] = ""; }); });
-}
-function clearPlayerInScramble(name) {
-  if (!name) return;
-  STATE.scramble.forEach(t => { t.players = (t.players || []).map(p => p === name ? "" : p); });
-}
-function clearPlayerInSaturday(name) {
-  if (!name) return;
-  STATE.saturday.forEach(s => { if (s.aName === name) s.aName = ""; if (s.bName === name) s.bName = ""; });
-}
-function clearPlayerInLodging(nightKey, name) {
-  if (!name) return;
-  STATE.lodging.forEach(rm => { rm[nightKey] = (rm[nightKey] || []).map(p => p === name ? "" : p); });
-}
-
-function calcSixStrokes(n1, n2) {
-  const h1 = getHcp(n1), h2 = getHcp(n2);
-  return {
-    h1, h2,
-    scr: Math.round(((h1 + h2) / 2) / 3),
-    alt: Math.round(((0.35 * Math.min(h1, h2)) + (0.15 * Math.max(h1, h2))) / 3),
-    bb1: Math.round(h1 / 3),
-    bb2: Math.round(h2 / 3)
-  };
-}
-
-function calcScrambleHcp(players) {
-  const hcps = players.filter(Boolean).map(getHcp).sort((a, b) => a - b);
-  while (hcps.length < 4) hcps.push(0);
-  const exact = 0.25 * hcps[0] + 0.20 * hcps[1] + 0.15 * hcps[2] + 0.10 * hcps[3];
-  return { exact, rounded: Math.round(exact) };
-}
-
-function renderDotStrip(courseName, scrStr, altStr, bb1Str, bb2Str) {
-  const crs = COURSES[courseName] || COURSES["Founders"];
-  const si = crs.si;
-  const segRank = (holeIdx) => {
-    const start = Math.floor(holeIdx / 6) * 6;
-    const seg = si.slice(start, start + 6).map((v, i) => ({ v, idx: start + i })).sort((a, b) => a.v - b.v);
-    return seg.findIndex(x => x.idx === holeIdx) + 1;
-  };
-  let html = '<div class="dot-strip">';
-  for (let h = 0; h < 18; h++) {
-    const rank = segRank(h);
-    const segCls = h < 6 ? "" : (h < 12 ? "seg2" : "seg3");
-    let label = "";
-    if (h < 6) label = scrStr >= rank + 6 ? "●●" : (scrStr >= rank ? "●" : "");
-    else if (h < 12) label = altStr >= rank + 6 ? "●●" : (altStr >= rank ? "●" : "");
-    else {
-      const d1 = bb1Str >= rank + 6 ? "2" : (bb1Str >= rank ? "1" : "0");
-      const d2 = bb2Str >= rank + 6 ? "2" : (bb2Str >= rank ? "1" : "0");
-      label = (d1 === "0" && d2 === "0") ? "" : `${d1}/${d2}`;
-    }
-    html += `<div class="dot-cell ${segCls}" title="Hole ${h+1} · Par ${crs.par[h]} · SI ${si[h]}"><b>${h+1}</b><i>${si[h]}</i><span>${label}</span></div>`;
+async function loadFromSheet() {
+  const url = (STATE.apiUrl || "").trim();
+  const pin = (STATE.pin || "").trim();
+  if (!url) {
+    alert("Enter your Apps Script Web App (/exec) URL in Settings first.");
+    return;
   }
-  return html + "</div>";
-}
-
-function getShortestFridayTurnarounds(limit = 5) {
-  const amMap = {}, pmMap = {};
-  STATE.six.forEach((m, idx) => {
-    const tt = getGroupTeeTime("friAm", idx);
-    const t = parseTimeMinutes(tt);
-    [m.a1, m.a2, m.b1, m.b2].filter(Boolean).forEach(p => { amMap[p] = { time: tt, mins: t }; });
-  });
-  STATE.scramble.forEach((sc, idx) => {
-    const tt = getGroupTeeTime("friPm", idx);
-    const t = parseTimeMinutes(tt);
-    (sc.players || []).filter(Boolean).forEach(p => { pmMap[p] = { time: tt, mins: t }; });
-  });
-  const rows = [];
-  const allP = [...new Set([...Object.keys(amMap), ...Object.keys(pmMap)])];
-  allP.forEach(p => {
-    const a = amMap[p], pm = pmMap[p];
-    if (a && pm && a.mins !== null && pm.mins !== null) {
-      const gapMins = pm.mins - a.mins;
-      const freeMins = pm.mins - (a.mins + 270);
-      rows.push({
-        player: p, amTime: a.time, pmTime: pm.time,
-        gapHrs: (gapMins / 60).toFixed(1),
-        freeHrs: (freeMins / 60).toFixed(1),
-        gapMins
-      });
-    }
-  });
-  rows.sort((x, y) => x.gapMins - y.gapMins);
-  return rows.slice(0, limit);
-}
-
-function buildFridayPairCounts() {
-  const counts = {};
-  const addGroup = (members) => {
-    const clean = [...new Set(members.filter(Boolean))];
-    for (let i = 0; i < clean.length; i++) {
-      for (let j = i + 1; j < clean.length; j++) {
-        const key = [clean[i], clean[j]].sort().join(" || ");
-        counts[key] = (counts[key] || 0) + 1;
+  const statusEl = document.getElementById("sync-status-label");
+  statusEl.innerHTML = "Loading data from Master Sheet...";
+  try {
+    const sep = url.includes("?") ? "&" : "?";
+    const resp = await fetch(`${url}${sep}action=admin&pin=${encodeURIComponent(pin)}`);
+    const json = await resp.json();
+    if (!json.ok || !json.data) throw new Error(json.error || "Failed to load sheet");
+    const d = json.data;
+    if (d.meta) {
+      STATE.meta.name = d.meta.name || STATE.meta.name;
+      STATE.meta.status = d.meta.status || STATE.meta.status;
+      if (d.meta.rotation) {
+        if (d.meta.rotation.friAm) Object.assign(STATE.meta.rotation.six, d.meta.rotation.friAm);
+        if (d.meta.rotation.friPm) Object.assign(STATE.meta.rotation.scramble, d.meta.rotation.friPm);
+        if (d.meta.rotation.sat)   Object.assign(STATE.meta.rotation.saturday, d.meta.rotation.sat);
       }
     }
-  };
-  STATE.six.forEach(m => addGroup([m.a1, m.a2, m.b1, m.b2]));
-  STATE.scramble.forEach(t => addGroup(t.players));
-  return counts;
-}
-
-function shuffleArr(arr) {
-  const a = arr.slice();
-  for (let i = a.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [a[i], a[j]] = [a[j], a[i]];
+    if (d.cup) Object.assign(STATE.cup, d.cup);
+    if (Array.isArray(d.roster) && d.roster.length) {
+      STATE.roster = d.roster.map((r, idx) => ({
+        slot: idx + 1,
+        name: r.name || "",
+        hcp: Number(r.hcp) || 0,
+        prevHcp: r.prevHcp ?? "",
+        cupSide: r.cupSide || "Team A",
+        role: r.role || "Player",
+        arrival: r.arrival || "TBD",
+        deposit: r.deposit || "Unpaid",
+        ghinGrint: r.ghinGrint || "",
+        hcpNote: r.hcpNote || "",
+        status: normalizeStatus(r.status || "In"),
+        inviteStatus: "Potential"
+      }));
+    }
+    const stamp = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+    STATE.lastSavedText = `Loaded from Sheet at ${stamp}`;
+    STATE.hasUnsavedChanges = false;
+    saveLocal(`Loaded from Sheet at ${stamp}`, false);
+    render();
+  } catch (err) {
+    alert(`Could not load from Sheet: ${err.message || err}`);
+    updateChromeUI("Load Sheet failed");
   }
-  return a;
 }
 
-function scoreGroupsPenalty(groups, pairWeightMap) {
-  let pen = 0;
-  groups.forEach(g => {
-    const clean = g.filter(Boolean);
-    for (let i = 0; i < clean.length; i++) {
-      for (let j = i + 1; j < clean.length; j++) {
-        const key = [clean[i], clean[j]].sort().join(" || ");
-        pen += (pairWeightMap[key] || 0) * 10;
-      }
-    }
-  });
-  return pen;
-}
-
-function optimizeLowRepeatCandidates(playersList, numGroups, pairWeightMap, numOptions = 3) {
-  const candidates = [];
-  for (let c = 0; c < numOptions; c++) {
-    let bestGroups = null, bestPen = Infinity;
-    for (let attempt = 0; attempt < 300; attempt++) {
-      const shuf = shuffleArr(playersList);
-      const groups = Array.from({ length: numGroups }, () => []);
-      shuf.forEach((p, idx) => groups[idx % numGroups].push(p));
-
-      let curPen = scoreGroupsPenalty(groups, pairWeightMap);
-      for (let sw = 0; sw < 40 && curPen > 0; sw++) {
-        const g1 = Math.floor(Math.random() * numGroups);
-        const g2 = Math.floor(Math.random() * numGroups);
-        if (g1 === g2 || !groups[g1].length || !groups[g2].length) continue;
-        const i1 = Math.floor(Math.random() * groups[g1].length);
-        const i2 = Math.floor(Math.random() * groups[g2].length);
-        [groups[g1][i1], groups[g2][i2]] = [groups[g2][i2], groups[g1][i1]];
-        const nextPen = scoreGroupsPenalty(groups, pairWeightMap);
-        if (nextPen <= curPen) curPen = nextPen;
-        else [groups[g1][i1], groups[g2][i2]] = [groups[g2][i2], groups[g1][i1]];
-      }
-
-      if (curPen < bestPen) {
-        bestPen = curPen;
-        bestGroups = groups.map(g => g.slice());
-      }
-    }
-    candidates.push({ groups: bestGroups, repeats: Math.round(bestPen / 10) });
-  }
-  candidates.sort((a, b) => a.repeats - b.repeats);
-  return candidates;
-}
-
-function renderChrome() {
-  ensureStateShape();
-  const isPub = STATE.meta.status === "PUBLISHED";
-  const pill = document.getElementById("pub-pill");
-  pill.className = "pill" + (isPub ? "" : " draft");
-  document.getElementById("pub-label").textContent = isPub ? "PUBLISHED (LIVE)" : "DRAFT (PRIVATE)";
-  document.getElementById("toggle-pub-btn").textContent = isPub ? "Switch to DRAFT" : "Flip to PUBLISHED";
-  document.getElementById("toggle-cup-btn").textContent = `Shotgun Cup: ${STATE.cup.active ? "YES" : "NO"}`;
-
-  const rot = STATE.meta.rotation;
-  const defs = [
-    ["thu",   "Thursday · Warm-Up"],
-    ["friAm", "Fri AM · Six Shooter"],
-    ["friPm", "Fri PM · 4-Man Scramble"],
-    ["sat",   "Saturday · Ind. & Singles"]
-  ];
-  document.getElementById("rot-strip").innerHTML = defs.map(([k, lbl]) => {
-    const cur = rot[k] || { course: "Founders", tee: "Dark Green" };
-    const teeList = (COURSES[cur.course] || COURSES["Founders"]).tees;
-    return `<div class="rot-box">
-      <small>${lbl}</small>
-      <div class="rot-row">
-        <select class="select sm" data-rot-course="${k}">
-          <option value="Founders" ${cur.course === "Founders" ? "selected" : ""}>Founders</option>
-          <option value="Iron Forge" ${cur.course === "Iron Forge" ? "selected" : ""}>Iron Forge</option>
-        </select>
-        <select class="select sm" data-rot-tee="${k}">
-          ${teeList.map(t => `<option value="${E(t)}" ${cur.tee === t ? "selected" : ""}>${E(t)} Tees</option>`).join("")}
-        </select>
-      </div>
+// Modals: Edit Courses/Tees & Edit Tee Times
+function openCoursesModal() {
+  const body = document.getElementById("courses-modal-body");
+  body.innerHTML = ROUND_KEYS.map(rk => {
+    const cfg = STATE.meta.rotation[rk.key] || { course: "Founders", tee: "Dark Green" };
+    const courseOpts = Object.keys(COURSES).map(c => `<option value="${E(c)}" ${cfg.course === c ? "selected" : ""}>${E(c)}</option>`).join("");
+    const teesObj = (COURSES[cfg.course] || COURSES["Founders"]).tees;
+    const teeOpts = Object.keys(teesObj).map(t => `<option value="${E(t)}" ${cfg.tee === t ? "selected" : ""}>${E(t)}</option>`).join("");
+    return `<div class="modal-row">
+      <b>${E(rk.label)}</b>
+      <select class="select sm" data-mc-round="${rk.key}" data-mc-f="course">${courseOpts}</select>
+      <select class="select sm" data-mc-round="${rk.key}" data-mc-f="tee">${teeOpts}</select>
     </div>`;
   }).join("");
 
-  const ts = STATE.teeSchedule || {
-    thu:   { start: "1:10 PM", interval: 9 },
-    friAm: { start: "7:15 AM", interval: 9 },
-    friPm: { start: "1:30 PM", interval: 9 },
-    sat:   { start: "7:30 AM", interval: 9 }
-  };
-  const roundBars = [
-    ["thu",   "Thu Start"],
-    ["friAm", "Fri AM Start"],
-    ["friPm", "Fri PM Start"],
-    ["sat",   "Sat Start"]
-  ];
-  document.getElementById("pace-bar").innerHTML = roundBars.map(([rk, lbl]) => {
-    const item = ts[rk] || { start: "7:15 AM", interval: 9 };
-    return `<label>${lbl}:
-      <input class="input sm" style="width:82px" data-pace-start="${rk}" value="${E(item.start)}">
-      <select class="select sm" data-pace-int="${rk}" title="Minutes between tee times">
-        ${[7,8,9,10,12,15].map(v => `<option value="${v}" ${Number(item.interval)===v?"selected":""}>${v}m</option>`).join("")}
-      </select>
-    </label>`;
+  body.querySelectorAll("[data-mc-round]").forEach(sel => {
+    sel.onchange = () => {
+      const rKey = sel.dataset.mcRound;
+      const f = sel.dataset.mcF;
+      STATE.meta.rotation[rKey][f] = sel.value;
+      if (f === "course") {
+        const firstTee = Object.keys((COURSES[sel.value] || COURSES["Founders"]).tees)[0] || "White";
+        STATE.meta.rotation[rKey].tee = firstTee;
+      }
+      saveLocal(`Updated ${rKey} course/tee`);
+      openCoursesModal();
+      render();
+    };
+  });
+  document.getElementById("courses-modal").classList.add("open");
+}
+
+function openTimesModal() {
+  const body = document.getElementById("times-modal-body");
+  const intervals = [6, 7, 8, 9, 10, 12];
+  body.innerHTML = ROUND_KEYS.map(rk => {
+    const cfg = STATE.meta.rotation[rk.key] || { startTime: "07:30", intervalMin: 8 };
+    const intOpts = intervals.map(n => `<option value="${n}" ${Number(cfg.intervalMin) === n ? "selected" : ""}>Every ${n} min</option>`).join("");
+    return `<div class="modal-row">
+      <b>${E(rk.label)}</b>
+      <input type="time" class="input sm" data-mt-round="${rk.key}" data-mt-f="startTime" value="${E(cfg.startTime || "07:30")}">
+      <select class="select sm" data-mt-round="${rk.key}" data-mt-f="intervalMin">${intOpts}</select>
+    </div>`;
   }).join("");
 
-  document.querySelectorAll("[data-rot-course]").forEach(el => {
+  body.querySelectorAll("[data-mt-round]").forEach(el => {
     el.onchange = () => {
-      const k = el.dataset.rotCourse;
-      STATE.meta.rotation[k].course = el.value;
-      STATE.meta.rotation[k].tee = COURSES[el.value].defaultTee;
-      saveLocal("Updated course rotation");
-      renderChrome();
-      renderTab();
+      const rKey = el.dataset.mtRound;
+      const f = el.dataset.mtF;
+      STATE.meta.rotation[rKey][f] = f === "intervalMin" ? Number(el.value) : el.value;
+      saveLocal(`Updated ${rKey} tee time/spacing`);
+      render();
     };
   });
-  document.querySelectorAll("[data-rot-tee]").forEach(el => {
-    el.onchange = () => {
-      STATE.meta.rotation[el.dataset.rotTee].tee = el.value;
-      saveLocal("Updated tee color");
-      renderTab();
-    };
+  document.getElementById("times-modal").classList.add("open");
+}
+
+// Tabs Definition
+const TABS = [
+  { id: "roster", label: "1. Roster & Logistics" },
+  { id: "hcps", label: "2. Handicap Prep" },
+  { id: "six", label: "3. Six Shooter (Fri AM)" },
+  { id: "scramble", label: "4. Scramble (Fri PM)" },
+  { id: "saturday", label: "5. Saturday Singles" },
+  { id: "thu", label: "6. Thursday Warm-Up" },
+  { id: "lodging", label: "7. Lodging" },
+  { id: "carts", label: "8. Cart Sheet" },
+  { id: "teesheet", label: "9. Tee Sheet" },
+  { id: "scorecards", label: "10. Scorecards" }
+];
+
+function renderTabs() {
+  document.getElementById("main-tabs").innerHTML = TABS.map(t =>
+    `<button class="tab-btn ${STATE.activeTab === t.id ? "active" : ""}" data-tab="${t.id}">${E(t.label)}</button>`
+  ).join("");
+  document.querySelectorAll(".tab-btn").forEach(b => {
+    b.onclick = () => { STATE.activeTab = b.dataset.tab; saveLocal(`Switched to ${b.textContent}`, false); render(); };
   });
-  document.querySelectorAll("[data-pace-start]").forEach(el => {
-    el.onchange = () => { STATE.teeSchedule[el.dataset.paceStart].start = el.value; saveLocal("Updated round start time"); renderTab(); };
-  });
-  document.querySelectorAll("[data-pace-int]").forEach(el => {
-    el.onchange = () => { STATE.teeSchedule[el.dataset.paceInt].interval = Number(el.value); saveLocal("Updated tee-time spacing"); renderTab(); };
+}
+
+// Sorting helper for Roster & Maybe
+function sortRosterEntries(entries, sortSpec) {
+  if (!sortSpec || !sortSpec.key) return entries;
+  const { key, dir } = sortSpec;
+  const getVal = ({ p }) => {
+    switch (key) {
+      case "name": return String(p.name || "").toLowerCase();
+      case "status": return String(normalizeStatus(p.status)).toLowerCase();
+      case "inviteStatus": return String(p.inviteStatus || "Potential").toLowerCase();
+      case "role": return String(p.role || "Player").toLowerCase();
+      case "arrival": return String(p.arrival || "TBD").toLowerCase();
+      case "deposit": return String(p.deposit || "Unpaid").toLowerCase();
+      case "cupSide": return String(p.cupSide || "Team A").toLowerCase();
+      default: return "";
+    }
+  };
+  return [...entries].sort((a, b) => {
+    const av = getVal(a);
+    const bv = getVal(b);
+    if (!av && bv) return 1;
+    if (av && !bv) return -1;
+    if (av < bv) return -1 * dir;
+    if (av > bv) return 1 * dir;
+    return 0;
   });
 }
 
 function renderRosterTab() {
   const indexed = STATE.roster.map((p, idx) => ({ p, idx, st: normalizeStatus(p.status) }));
-  const inEntries = indexed.filter(x => x.st === "In");
-  const maybeEntries = indexed.filter(x => x.st === "Maybe");
+  const rawIn = indexed.filter(x => x.st === "In");
+  const rawMaybe = indexed.filter(x => x.st === "Maybe");
   const outEntries = indexed.filter(x => x.st === "Out");
 
-  const inList = inEntries.map(x => x.p).filter(p => String(p.name || "").trim());
-  const maybeCount = maybeEntries.filter(x => String(x.p.name || "").trim()).length;
+  const inEntries = sortRosterEntries(rawIn, SORT_STATE.main);
+  const maybeEntries = sortRosterEntries(rawMaybe, SORT_STATE.maybe);
+
+  const inList = rawIn.map(x => x.p).filter(p => String(p.name || "").trim());
+  const maybeCount = rawMaybe.filter(x => String(x.p.name || "").trim()).length;
   const outCount = outEntries.filter(x => String(x.p.name || "").trim()).length;
   const thuPlay = inList.filter(p => p.arrival === "Thu Playing").length;
   const thuNoPlay = inList.filter(p => p.arrival === "Thu Not Playing").length;
@@ -918,8 +1056,13 @@ function renderRosterTab() {
   const unpaidCount = inList.filter(p => p.deposit !== "Paid").length;
   const target = Number(STATE.planningHeadcount) || 32;
 
-  const nonVirtualInCount = inEntries.filter(x => !x.p._virtualEmpty).length;
+  const nonVirtualInCount = rawIn.filter(x => !x.p._virtualEmpty).length;
   const needsEmptyHeadcountSlot = (nonVirtualInCount + outCount) >= target && nonVirtualInCount < target;
+
+  const sortArrow = (spec, colKey) => {
+    if (!spec || spec.key !== colKey) return `<span class="sort-ind">⇅</span>`;
+    return `<span class="sort-ind">${spec.dir === 1 ? "▲" : "▼"}</span>`;
+  };
 
   const renderRosterRow = ({ p, idx, st }, rowNum, isEmptySlot = false, isMaybeList = false) => {
     const rowCls = st === "Out" ? "row-out" : (st === "Maybe" ? "row-maybe" : (isEmptySlot ? "row-blank" : ""));
@@ -973,21 +1116,32 @@ function renderRosterTab() {
     </tr>`;
   };
 
-  const renderSectionTable = (entries, isMain = false, isMaybeList = false) => `<div class="table-wrap"><table>
-    <thead><tr>
-      <th>#</th><th>Player Name</th><th class="ctr">Status</th>${isMaybeList ? `<th class="ctr">Invite</th>` : ""}<th class="ctr">Role</th><th>Arrival</th><th class="ctr">Deposit</th>
-      <th class="ctr">Cup Side</th><th class="ctr">Del</th>
-    </tr></thead>
-    <tbody>
-      ${entries.map((entry, idxInSec) => renderRosterRow(entry, idxInSec + 1, isMain && !String(entry.p.name || "").trim(), isMaybeList)).join("")}
-      ${isMain && needsEmptyHeadcountSlot ? (() => {
-        const emptyIdx = STATE.roster.length;
-        const emptySlotObj = { slot: emptyIdx + 1, name: "", hcp: 15, prevHcp: "", cupSide: "Team A", role: "Player", arrival: "TBD", deposit: "Unpaid", ghinGrint: "", hcpNote: "", status: "In", inviteStatus: "Potential", _virtualEmpty: true };
-        STATE.roster.push(emptySlotObj);
-        return renderRosterRow({ p: emptySlotObj, idx: emptyIdx, st: "In" }, entries.length + 1, true, false);
-      })() : ""}
-    </tbody>
-  </table></div>`;
+  const renderSectionTable = (entries, isMain = false, isMaybeList = false) => {
+    const spec = isMaybeList ? SORT_STATE.maybe : SORT_STATE.main;
+    const targetName = isMaybeList ? "maybe" : "main";
+    return `<div class="table-wrap"><table>
+      <thead><tr>
+        <th>#</th>
+        <th class="sortable" data-sort-target="${targetName}" data-sort-key="name">Player Name${sortArrow(spec, "name")}</th>
+        <th class="ctr sortable" data-sort-target="${targetName}" data-sort-key="status">Status${sortArrow(spec, "status")}</th>
+        ${isMaybeList ? `<th class="ctr sortable" data-sort-target="${targetName}" data-sort-key="inviteStatus">Invite${sortArrow(spec, "inviteStatus")}</th>` : ""}
+        <th class="ctr sortable" data-sort-target="${targetName}" data-sort-key="role">Role${sortArrow(spec, "role")}</th>
+        <th class="sortable" data-sort-target="${targetName}" data-sort-key="arrival">Arrival${sortArrow(spec, "arrival")}</th>
+        <th class="ctr sortable" data-sort-target="${targetName}" data-sort-key="deposit">Deposit${sortArrow(spec, "deposit")}</th>
+        <th class="ctr sortable" data-sort-target="${targetName}" data-sort-key="cupSide">Cup Side${sortArrow(spec, "cupSide")}</th>
+        <th class="ctr">Del</th>
+      </tr></thead>
+      <tbody>
+        ${entries.map((entry, idxInSec) => renderRosterRow(entry, idxInSec + 1, isMain && !String(entry.p.name || "").trim(), isMaybeList)).join("")}
+        ${isMain && needsEmptyHeadcountSlot ? (() => {
+          const emptyIdx = STATE.roster.length;
+          const emptySlotObj = { slot: emptyIdx + 1, name: "", hcp: 15, prevHcp: "", cupSide: "Team A", role: "Player", arrival: "TBD", deposit: "Unpaid", ghinGrint: "", hcpNote: "", status: "In", inviteStatus: "Potential", _virtualEmpty: true };
+          STATE.roster.push(emptySlotObj);
+          return renderRosterRow({ p: emptySlotObj, idx: emptyIdx, st: "In" }, entries.length + 1, true, false);
+        })() : ""}
+      </tbody>
+    </table></div>`;
+  };
 
   const cupCaps = STATE.roster.filter(p => normalizeStatus(p.status) !== "Out" && p.role === "Cup Captain").map(p => p.name);
   const scrCaps = STATE.roster.filter(p => normalizeStatus(p.status) !== "Out" && p.role === "Scramble Captain").map(p => p.name);
@@ -1011,17 +1165,13 @@ function renderRosterTab() {
         </div>
       </div>
     </div>
-    <div class="singles-box" style="margin-bottom:12px">
-      <div><b>Shotgun Cup Overview:</b> ${E(STATE.cup.teamA || "Team Andy")} (${teamACount}) vs ${E(STATE.cup.teamB || "Team Sean")} (${teamBCount}) · <b>Six Shooter Matches:</b> ${STATE.six.length} · <b>Scramble Teams:</b> ${STATE.scramble.length} · <b>Sat Singles:</b> ${STATE.saturday.length}</div>
-      <div style="margin-top:3px"><b>Cup Captains:</b> ${cupCaps.length ? E(cupCaps.join(", ")) : "None tagged yet"} &nbsp;|&nbsp; <b>Scramble Captains (${scrCaps.length}):</b> ${scrCaps.length ? E(scrCaps.join(", ")) : "None tagged yet"}</div>
-    </div>
-  ` : `<div class="alert warn">Shotgun Cup is toggled OFF. Individual, Scramble, and Six Shooter net scoring remain active.</div>`;
+  ` : "";
 
   document.getElementById("app").innerHTML = `<section class="panel">
     <div class="panel-head">
       <div>
         <h2>Roster, Attendance &amp; Deposits</h2>
-        <p class="sub">Confirmed <b>In</b> players stay up top; <b>Maybe</b> players move to a dedicated list below with an <b>Asked / Potential</b> field, and <b>Out</b> stays at the bottom. Total roster candidates can exceed ${target} before locking in.</p>
+        <p class="sub">Click any column header to sort. Confirmed <b>In</b> players stay up top; <b>Maybe</b> players move below with an <b>Invite</b> tag, and <b>Out</b> stays at the bottom.</p>
       </div>
       <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
         <label style="font-size:11px;font-weight:800;color:var(--muted)">Planning Headcount:
@@ -1035,7 +1185,6 @@ function renderRosterTab() {
       <div class="stat-chip"><b>${inList.length}</b> / ${target} In</div>
       <div class="stat-chip"><b>${maybeCount}</b> Maybe</div>
       <div class="stat-chip"><b>${outCount}</b> Out</div>
-      <div class="stat-chip"><b>${STATE.roster.filter(p => String(p.name || "").trim()).length}</b> Total Pipeline</div>
       <div class="stat-chip"><b>${thuPlay}</b> Thu Playing</div>
       <div class="stat-chip"><b>${thuNoPlay}</b> Thu (No Golf)</div>
       <div class="stat-chip"><b>${friAmArr}</b> Fri AM</div>
@@ -1058,7 +1207,22 @@ function renderRosterTab() {
     </div>` : ""}
   </section>`;
 
-  document.getElementById("plan-hc-in").onchange = e => { STATE.planningHeadcount = Number(e.target.value); saveLocal("Updated planning headcount"); renderRosterTab(); };
+  document.querySelectorAll("th.sortable[data-sort-target]").forEach(th => {
+    th.onclick = () => {
+      const target = th.dataset.sortTarget;
+      const key = th.dataset.sortKey;
+      const cur = SORT_STATE[target];
+      if (cur.key === key) {
+        cur.dir = cur.dir * -1;
+      } else {
+        cur.key = key;
+        cur.dir = 1;
+      }
+      renderRosterTab();
+    };
+  });
+
+  document.getElementById("plan-hc-in").onchange = e => { STATE.planningHeadcount = Number(e.target.value) || 32; saveLocal("Updated planning headcount"); renderRosterTab(); };
   if (STATE.cup.active) {
     ["cup-name-a","cup-cap-a","cup-name-b","cup-cap-b"].forEach((id, idx) => {
       const keys = ["teamA","captainA","teamB","captainB"];
@@ -1080,7 +1244,7 @@ function renderRosterTab() {
         STATE.roster[i].name = newName;
         if (oldName && newName && oldName !== newName) {
           renamePlayerEverywhere(oldName, newName);
-          saveLocal(`Renamed "${oldName}" → "${newName}" across all rounds & rooms`);
+          saveLocal(`Renamed "${oldName}" → "${newName}"`);
         } else {
           saveLocal("Updated player name");
         }
@@ -1089,7 +1253,7 @@ function renderRosterTab() {
       }
       STATE.roster[i][f] = el.value;
       saveLocal("Updated roster");
-      if (f === "arrival" || f === "deposit" || f === "status" || f === "role" || f === "cupSide" || f === "inviteStatus") renderRosterTab();
+      renderRosterTab();
     };
   });
   document.querySelectorAll("[data-ros-del]").forEach(btn => {
@@ -1098,1872 +1262,461 @@ function renderRosterTab() {
 }
 
 function renderHcpsTab() {
-  const rows = STATE.roster
-    .map((p, idx) => {
-      const cur = Number(p.hcp) || 0;
-      const prev = (p.prevHcp === "" || p.prevHcp === undefined || p.prevHcp === null) ? null : Number(p.prevHcp);
-      const validPrev = prev !== null && !Number.isNaN(prev);
-      const diff = validPrev ? (cur - prev) : null;
-      return { p, idx, st: normalizeStatus(p.status), cur, prev: validPrev ? prev : null, diff };
-    })
-    .filter(x => x.st !== "Out");
-
-  const dirMul = HCP_SORT.dir === "asc" ? 1 : -1;
-  rows.sort((a, b) => {
-    let cmp = 0;
-    if (HCP_SORT.key === "name") cmp = a.p.name.localeCompare(b.p.name);
-    else if (HCP_SORT.key === "prev") cmp = ((a.prev ?? 999) - (b.prev ?? 999));
-    else if (HCP_SORT.key === "hcp") cmp = (a.cur - b.cur);
-    else if (HCP_SORT.key === "diff") cmp = ((a.diff ?? 999) - (b.diff ?? 999));
-    else if (HCP_SORT.key === "ghin") cmp = String(a.p.ghinGrint || "").localeCompare(String(b.p.ghinGrint || ""));
-    else if (HCP_SORT.key === "note") cmp = String(a.p.hcpNote || "").localeCompare(String(b.p.hcpNote || ""));
-    else cmp = (a.idx - b.idx);
-    return cmp * dirMul || a.p.name.localeCompare(b.p.name);
-  });
-
-  const sortArrow = (k) => HCP_SORT.key === k ? (HCP_SORT.dir === "asc" ? " ▲" : " ▼") : "";
-
-  document.getElementById("app").innerHTML = `<section class="panel hcp-compact-panel">
-    <h2>Handicap Evaluation Prep</h2>
-    <p class="sub">Compact review with numeric columns grouped together and notes at the end. Last MAPC HCP is read-only from <b>Roster!I5:I36</b>.</p>
-    <div class="table-wrap"><table class="hcp-table">
+  document.getElementById("app").innerHTML = `<section class="panel">
+    <div class="panel-head">
+      <div>
+        <h2>Handicap Prep</h2>
+        <p class="sub">Review prior MAPC handicap, set 2027 handicaps, and add notes.</p>
+      </div>
+    </div>
+    <div class="table-wrap"><table>
       <thead><tr>
-        <th class="sortable" data-sort-k="name">Player${sortArrow("name")}</th>
-        <th class="ctr sortable" data-sort-k="prev">Prev${sortArrow("prev")}</th>
-        <th class="ctr sortable" data-sort-k="hcp">2027${sortArrow("hcp")}</th>
-        <th class="ctr sortable" data-sort-k="diff">Δ${sortArrow("diff")}</th>
-        <th class="sortable" data-sort-k="ghin">GHIN / Grint${sortArrow("ghin")}</th>
-        <th class="sortable" data-sort-k="note">Notes${sortArrow("note")}</th>
+        <th>#</th><th>Player</th><th>Status</th><th class="ctr">Prev MAPC</th><th class="ctr">2027 HCP</th><th class="ctr">Δ</th><th>GHIN / Grint</th><th>Notes</th>
       </tr></thead>
       <tbody>
-        ${rows.map(({ p, idx, st, cur, prev, diff }) => {
-          const diffStr = diff === null ? "—" : (diff > 0 ? `+${diff}` : String(diff));
+        ${STATE.roster.filter(p => String(p.name || "").trim()).map((p, idx) => {
+          const h27 = Number(p.hcp) || 0;
+          const hPrev = p.prevHcp === "" || p.prevHcp === undefined ? null : Number(p.prevHcp);
+          const delta = hPrev === null ? "—" : (h27 - hPrev > 0 ? `+${h27 - hPrev}` : `${h27 - hPrev}`);
           return `<tr>
-            <td class="hcp-name-cell"><b>${E(p.name)}</b> ${st === "Maybe" ? `<span class="badge rep">Maybe</span>` : ""}</td>
-            <td class="ctr hcp-num-cell"><span class="ro-val sm-val" title="Read-only · Roster Column I">${prev !== null ? prev : "—"}</span></td>
-            <td class="ctr hcp-num-cell"><input type="number" class="input sm hcp-num-in" data-hcp-i="${idx}" data-hcp-f="hcp" value="${cur}"></td>
-            <td class="ctr hcp-num-cell"><b>${diffStr}</b></td>
-            <td><input class="input sm hcp-ghin-in" data-hcp-i="${idx}" data-hcp-f="ghinGrint" value="${E(p.ghinGrint || "")}" placeholder="GHIN / Grint"></td>
-            <td><input class="input sm hcp-note-in" data-hcp-i="${idx}" data-hcp-f="hcpNote" value="${E(p.hcpNote || "")}" placeholder=""></td>
+            <td>${idx + 1}</td>
+            <td><b>${E(p.name)}</b></td>
+            <td><span class="badge">${E(normalizeStatus(p.status))}</span></td>
+            <td class="ctr">${hPrev === null ? "—" : hPrev}</td>
+            <td class="ctr"><input type="number" class="input sm" style="width:66px;text-align:center" data-hcp-i="${idx}" value="${h27}"></td>
+            <td class="ctr"><b>${delta}</b></td>
+            <td><input class="input sm" data-ghin-i="${idx}" value="${E(p.ghinGrint || "")}" placeholder=""></td>
+            <td><input class="input sm" data-note-i="${idx}" value="${E(p.hcpNote || "")}" placeholder=""></td>
           </tr>`;
         }).join("")}
       </tbody>
     </table></div>
   </section>`;
 
-  document.querySelectorAll("[data-sort-k]").forEach(th => {
-    th.onclick = () => {
-      const k = th.dataset.sortK;
-      if (HCP_SORT.key === k) HCP_SORT.dir = HCP_SORT.dir === "asc" ? "desc" : "asc";
-      else { HCP_SORT.key = k; HCP_SORT.dir = "asc"; }
+  document.querySelectorAll("[data-hcp-i]").forEach(el => {
+    el.onchange = () => {
+      const i = Number(el.dataset.hcpI);
+      STATE.roster[i].hcp = Number(el.value) || 0;
+      saveLocal("Updated 2027 handicap");
       renderHcpsTab();
     };
   });
-  document.querySelectorAll("[data-hcp-i]").forEach(el => {
-    el.onchange = () => {
-      const i = Number(el.dataset.hcpI), f = el.dataset.hcpF;
-      STATE.roster[i][f] = (f === "hcp") ? (el.value === "" ? 0 : Number(el.value)) : el.value;
-      saveLocal("Updated handicap prep");
-      if (f === "hcp") renderHcpsTab();
-    };
+  document.querySelectorAll("[data-ghin-i]").forEach(el => {
+    el.oninput = () => { STATE.roster[Number(el.dataset.ghinI)].ghinGrint = el.value; saveLocal("Updated GHIN/Grint"); };
+  });
+  document.querySelectorAll("[data-note-i]").forEach(el => {
+    el.oninput = () => { STATE.roster[Number(el.dataset.noteI)].hcpNote = el.value; saveLocal("Updated handicap note"); };
   });
 }
 
-
-function pushUndoSnapshot(roundKey, snapshotPayload) {
-  if (!STATE.drawHistory) STATE.drawHistory = { thu: [], six: [], scramble: [], saturday: [] };
-  if (!STATE.drawHistory[roundKey]) STATE.drawHistory[roundKey] = [];
-  STATE.drawHistory[roundKey].push(JSON.parse(JSON.stringify(snapshotPayload)));
-  if (STATE.drawHistory[roundKey].length > 15) STATE.drawHistory[roundKey].shift();
-}
-
-function saveNamedDrawSnapshot(roundKey, customName, payload) {
-  if (!STATE.drawSnapshots) STATE.drawSnapshots = { thu: [], six: [], scramble: [], saturday: [] };
-  if (!STATE.drawSnapshots[roundKey]) STATE.drawSnapshots[roundKey] = [];
-  const cleanName = (customName || "").trim() || `Draw #${STATE.drawSnapshots[roundKey].length + 1}`;
-  STATE.drawSnapshots[roundKey].unshift({
-    id: String(Date.now()) + "_" + Math.random().toString(36).slice(2, 6),
-    name: cleanName,
-    savedAt: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }),
-    payload: JSON.parse(JSON.stringify(payload))
-  });
-  saveLocal(`Saved snapshot "${cleanName}"`);
-}
-
-function renderSnapshotBarHtml(roundKey, labelText) {
-  const snaps = (STATE.drawSnapshots && STATE.drawSnapshots[roundKey]) || [];
-  const hist = (STATE.drawHistory && STATE.drawHistory[roundKey]) || [];
-  return `<div class="snap-box no-print">
-    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
-      <b style="font-size:12px;color:var(--forest)">${E(labelText)} Snapshots &amp; Undo</b>
-      <div style="display:flex;gap:6px;align-items:center">
-        <input id="snap-name-${roundKey}" class="input sm" style="width:165px" placeholder="Name this draw...">
-        <button id="save-snap-${roundKey}" class="btn outline sm">Save Snapshot</button>
-        <button id="undo-draw-${roundKey}" class="btn outline sm" ${hist.length ? "" : "disabled"}>Undo (${hist.length})</button>
-      </div>
-    </div>
-    <div class="snap-row">
-      ${snaps.length
-        ? snaps.map(sp => `<span class="snap-item">
-            <b>${E(sp.name)}</b> <span style="color:var(--muted);font-size:11px">(${E(sp.savedAt)})</span>
-            <button type="button" class="btn sm outline" data-load-snap-rk="${roundKey}" data-load-snap-id="${E(sp.id)}">Restore</button>
-            <button type="button" class="btn sm danger" data-del-snap-rk="${roundKey}" data-del-snap-id="${E(sp.id)}">✕</button>
-          </span>`).join("")
-        : `<span style="font-size:12px;color:var(--muted)">No named snapshots saved yet.</span>`}
-    </div>
-  </div>`;
-}
-
-function wireSnapshotBarEvents(roundKey, getCurrentPayloadFn, applyPayloadFn, reRenderFn) {
-  const saveBtn = document.getElementById(`save-snap-${roundKey}`);
-  const nameIn = document.getElementById(`snap-name-${roundKey}`);
-  const undoBtn = document.getElementById(`undo-draw-${roundKey}`);
-
-  if (saveBtn) {
-    saveBtn.onclick = () => {
-      saveNamedDrawSnapshot(roundKey, nameIn ? nameIn.value : "", getCurrentPayloadFn());
-      if (nameIn) nameIn.value = "";
-      reRenderFn();
-    };
+function playerSelectHtml(selectedVal, attrs) {
+  const pool = getActivePlayers();
+  const opts = [`<option value="">— Select —</option>`].concat(
+    pool.map(name => `<option value="${E(name)}" ${name === selectedVal ? "selected" : ""}>${E(name)}</option>`)
+  );
+  if (selectedVal && !pool.includes(selectedVal)) {
+    opts.push(`<option value="${E(selectedVal)}" selected>${E(selectedVal)} (Inactive)</option>`);
   }
-  if (undoBtn) {
-    undoBtn.onclick = () => {
-      const hist = STATE.drawHistory[roundKey] || [];
-      if (!hist.length) return;
-      const prev = hist.pop();
-      applyPayloadFn(prev);
-      saveLocal("Undid last draw change");
-      reRenderFn();
-    };
-  }
-  document.querySelectorAll(`[data-load-snap-rk="${roundKey}"]`).forEach(btn => {
-    btn.onclick = () => {
-      const id = btn.dataset.loadSnapId;
-      const found = (STATE.drawSnapshots[roundKey] || []).find(s => s.id === id);
-      if (!found) return;
-      pushUndoSnapshot(roundKey, getCurrentPayloadFn());
-      applyPayloadFn(found.payload);
-      saveLocal(`Restored "${found.name}"`);
-      reRenderFn();
-    };
-  });
-  document.querySelectorAll(`[data-del-snap-rk="${roundKey}"]`).forEach(btn => {
-    btn.onclick = () => {
-      const id = btn.dataset.delSnapId;
-      STATE.drawSnapshots[roundKey] = (STATE.drawSnapshots[roundKey] || []).filter(s => s.id !== id);
-      saveLocal("Deleted snapshot");
-      reRenderFn();
-    };
-  });
-}
-
-let THU_CANDIDATES = [];
-
-function renderThursdayTab() {
-  const thuCrs = STATE.meta.rotation.thu || { course: "Founders", tee: "Dark Green" };
-  const thuPlayers = activeInPlayers().filter(p => p.arrival === "Thu Playing");
-  const neededGroups = Math.max(1, Math.ceil(thuPlayers.length / 4));
-  while (STATE.thursday.length < neededGroups) {
-    STATE.thursday.push({ group: STATE.thursday.length + 1, players: ["","","",""] });
-  }
-  const visibleGroups = STATE.thursday.slice(0, neededGroups);
-  const assigned = visibleGroups.flatMap(g => g.players).filter(Boolean);
-  const unassigned = thuPlayers.map(p => p.name).filter(n => !assigned.includes(n));
-
-  document.getElementById("app").innerHTML = `<section class="panel">
-    <div class="panel-head">
-      <div>
-        <h2>Thursday Warm-Up Foursomes (${E(thuCrs.course)} · ${E(thuCrs.tee)} Tees · ${thuPlayers.length} Golfers)</h2>
-        <p class="sub">Tee times auto-calculated from Thu Start &amp; interval above. Edit Group # and click "Apply Group Order" to reorder.</p>
-      </div>
-      <div style="display:flex;gap:8px;flex-wrap:wrap">
-        <button id="apply-thu-order" class="btn outline sm">Apply Group Order</button>
-        <button id="rand-thu-btn" class="btn outline sm">Generate Low-Repeat Options</button>
-        <button id="clear-thu-btn" class="btn danger sm">Clear Thu Players</button>
-      </div>
-    </div>
-
-    ${THU_CANDIDATES.length ? `<div class="opt-bar">
-      <span style="font-size:12px;font-weight:700">Options:</span>
-      ${THU_CANDIDATES.map((c, ci) => `<button class="btn outline sm" data-pick-thu="${ci}">Option ${ci+1} (${c.repeats} repeat${c.repeats===1?"":"s"})</button>`).join("")}
-    </div>` : ""}
-
-    ${unassigned.length ? `<div class="alert warn">Not yet placed in a Thursday group (${unassigned.length}): ${unassigned.map(E).join(", ")}</div>` : ""}
-
-    ${renderSnapshotBarHtml("thu", "Thursday Warm-Up")}
-    <div class="grid2">
-      ${visibleGroups.map((g, gi) => {
-        const slotsForGroup = Math.min(4, Math.max(1, thuPlayers.length - gi * 4));
-        const tt = getGroupTeeTime("thu", gi);
-        return `<div class="card">
-          <div class="card-top">
-            <span class="card-title">Thursday · ${E(tt)}</span>
-            <label style="font-size:11px;font-weight:800;color:var(--muted)">Group #:
-              <input type="number" class="input sm" style="width:56px;text-align:center" data-thu-ord="${gi}" value="${g.group || (gi + 1)}">
-            </label>
-          </div>
-          <div class="pair-row">
-            ${[0,1,2,3].slice(0, slotsForGroup).map(si => `<select class="select sm" data-thu-i="${gi}" data-thu-s="${si}">${playerOptions(g.players[si] || "", p => p.arrival === "Thu Playing")}</select>`).join("")}
-          </div>
-        </div>`;
-      }).join("")}
-    </div>
-
-    
-  </section>`;
-
-  const getThuPayload = () => STATE.thursday.map(g => ({ ...g, players: (g.players || []).slice() }));
-  const applyThuPayload = (pl) => { STATE.thursday = pl; };
-
-  document.getElementById("apply-thu-order").onclick = () => {
-    pushUndoSnapshot("thu", getThuPayload());
-    STATE.thursday.sort((a, b) => (Number(a.group) || 999) - (Number(b.group) || 999));
-    STATE.thursday.forEach((g, idx) => g.group = idx + 1);
-    saveLocal("Reordered Thursday groups");
-    renderThursdayTab();
-  };
-  document.getElementById("rand-thu-btn").onclick = () => {
-    pushUndoSnapshot("thu", getThuPayload());
-    const friCounts = buildFridayPairCounts();
-    THU_CANDIDATES = optimizeLowRepeatCandidates(thuPlayers.map(p => p.name), neededGroups, friCounts, 3);
-    if (THU_CANDIDATES[0]?.groups) {
-      THU_CANDIDATES[0].groups.forEach((grp, gi) => { if (STATE.thursday[gi]) STATE.thursday[gi].players = [grp[0]||"", grp[1]||"", grp[2]||"", grp[3]||""]; });
-      saveLocal(`Applied Thursday Option 1 (${THU_CANDIDATES[0].repeats} repeats)`);
-    }
-    renderThursdayTab();
-  };
-  document.querySelectorAll("[data-pick-thu]").forEach(btn => {
-    btn.onclick = () => {
-      pushUndoSnapshot("thu", getThuPayload());
-      const c = THU_CANDIDATES[Number(btn.dataset.pickThu)];
-      if (c?.groups) {
-        c.groups.forEach((grp, gi) => { if (STATE.thursday[gi]) STATE.thursday[gi].players = [grp[0]||"", grp[1]||"", grp[2]||"", grp[3]||""]; });
-        saveLocal(`Applied Thursday option (${c.repeats} repeats)`);
-        renderThursdayTab();
-      }
-    };
-  });
-  document.getElementById("clear-thu-btn").onclick = () => {
-    if (!confirm("Clear all Thursday foursome players?")) return;
-    pushUndoSnapshot("thu", getThuPayload());
-    STATE.thursday.forEach(g => g.players = ["","","",""]);
-    THU_CANDIDATES = [];
-    saveLocal("Cleared Thursday players");
-    renderThursdayTab();
-  };
-  document.querySelectorAll("[data-thu-ord]").forEach(el => {
-    el.onchange = () => { STATE.thursday[Number(el.dataset.thuOrd)].group = Number(el.value); saveLocal("Updated Thursday group #"); };
-  });
-  document.querySelectorAll("[data-thu-i]").forEach(el => {
-    el.onchange = () => {
-      pushUndoSnapshot("thu", getThuPayload());
-      const i = Number(el.dataset.thuI);
-      if (el.dataset.thuS !== undefined) {
-        const val = el.value;
-        if (val) clearPlayerInThursday(val);
-        STATE.thursday[i].players[Number(el.dataset.thuS)] = val;
-      }
-      saveLocal("Updated Thursday group");
-      renderThursdayTab();
-    };
-  });
-
-  wireSnapshotBarEvents("thu", getThuPayload, applyThuPayload, renderThursdayTab);
-}
-
-let SIX_CANDIDATES = [];
-
-function generateSixCandidates(keepPartnersTogether) {
-  const numM = Math.max(1, STATE.six.length);
-  const pairWeight = buildFridayPairCounts();
-  if (keepPartnersTogether) {
-    const existingPairs = [];
-    STATE.six.forEach(m => {
-      if (m.a1 || m.a2) existingPairs.push([m.a1 || "", m.a2 || ""]);
-      if (m.b1 || m.b2) existingPairs.push([m.b1 || "", m.b2 || ""]);
-    });
-    const candidates = [];
-    for (let c = 0; c < 3; c++) {
-      let bestMatches = null, bestPen = Infinity;
-      for (let att = 0; att < 250; att++) {
-        const shufPairs = shuffleArr(existingPairs);
-        const matches = Array.from({ length: numM }, (_, mi) => {
-          const pA = shufPairs[mi * 2] || ["", ""];
-          const pB = shufPairs[mi * 2 + 1] || ["", ""];
-          return { match: mi + 1, group: mi + 1, a1: pA[0], a2: pA[1], b1: pB[0], b2: pB[1] };
-        });
-        const pen = scoreGroupsPenalty(matches.map(x => [x.a1, x.a2, x.b1, x.b2]), pairWeight);
-        if (pen < bestPen) { bestPen = pen; bestMatches = matches; }
-      }
-      candidates.push({ matches: bestMatches, repeats: Math.round(bestPen / 10) });
-    }
-    candidates.sort((a, b) => a.repeats - b.repeats);
-    return candidates;
-  }
-
-  // Randomize everything (partners + foursomes)
-  const pool = activeInPlayers().map(p => p.name);
-  const candidates = [];
-  for (let c = 0; c < 3; c++) {
-    let bestMatches = null, bestPen = Infinity;
-    for (let att = 0; att < 250; att++) {
-      const shuf = shuffleArr(pool);
-      const matches = Array.from({ length: numM }, (_, mi) => {
-        const base = mi * 4;
-        return {
-          match: mi + 1, group: mi + 1,
-          a1: shuf[base] || "", a2: shuf[base + 1] || "",
-          b1: shuf[base + 2] || "", b2: shuf[base + 3] || ""
-        };
-      });
-      const pen = scoreGroupsPenalty(matches.map(x => [x.a1, x.a2, x.b1, x.b2]), pairWeight);
-      if (pen < bestPen) { bestPen = pen; bestMatches = matches; }
-    }
-    candidates.push({ matches: bestMatches, repeats: Math.round(bestPen / 10) });
-  }
-  candidates.sort((a, b) => a.repeats - b.repeats);
-  return candidates;
+  return `<select class="select sm" ${attrs}>${opts.join("")}</select>`;
 }
 
 function renderSixTab() {
-  const course = STATE.meta.rotation.friAm.course;
-  const tee = STATE.meta.rotation.friAm.tee;
-  const assigned = STATE.six.flatMap(m => [m.a1, m.a2, m.b1, m.b2]).filter(Boolean);
-  const unassigned = activeInPlayers().map(p => p.name).filter(n => !assigned.includes(n));
-
+  const cfg = STATE.meta.rotation.six;
   document.getElementById("app").innerHTML = `<section class="panel">
     <div class="panel-head">
       <div>
-        <h2>Friday AM · Six Shooter Pairs &amp; Strokes (${E(course)} · ${E(tee)} Tees)</h2>
-        <p class="sub">Randomize all players/matchups or keep 2v2 partners together and shuffle matchups · Undo &amp; named snapshots supported below.</p>
+        <h2>Six Shooter (Fri AM)</h2>
+        <p class="sub">${E(cfg.course)} · ${E(cfg.tee)} · Start ${E(addMinutesToTime(cfg.startTime, 0))} (${E(cfg.intervalMin)}m spacing)</p>
       </div>
-      <div style="display:flex;gap:6px;flex-wrap:wrap">
-        <button id="rand-six-all" class="btn outline sm">Randomize All</button>
-        <button id="rand-six-keep" class="btn outline sm">Keep Partners · Randomize Matchups</button>
-        <button id="apply-six-order" class="btn outline sm">Apply Group Order</button>
-        <button id="clear-six-btn" class="btn danger sm">Clear All Pairs</button>
-        <button id="add-six-btn" class="btn outline sm">+ Add Match</button>
-      </div>
+      <button id="clear-six-btn" class="btn danger sm">Clear All Pairs</button>
     </div>
-
-    ${SIX_CANDIDATES.length ? `<div class="opt-bar">
-      <span style="font-size:12px;font-weight:700">Options:</span>
-      ${SIX_CANDIDATES.map((c, ci) => `<button class="btn outline sm" data-pick-six="${ci}">Option ${ci+1} (${c.repeats} repeat${c.repeats===1?"":"s"})</button>`).join("")}
-    </div>` : ""}
-
-    ${renderSnapshotBarHtml("six", "Fri AM Six Shooter")}
-    ${unassigned.length ? `<div class="alert warn">Unassigned "In" players for Fri AM (${unassigned.length}): ${unassigned.map(E).join(", ")}</div>` : ""}
-    ${STATE.six.map((m, idx) => {
-      const sa = calcSixStrokes(m.a1, m.a2);
-      const sb = calcSixStrokes(m.b1, m.b2);
-      const tt = getGroupTeeTime("friAm", idx);
-      return `<div class="card">
-        <div class="card-top">
-          <span class="card-title">Match #${idx + 1} · ${E(tt)}</span>
-          <div style="display:flex;gap:8px;align-items:center">
-            <label style="font-size:11px;font-weight:800;color:var(--muted)">Group #:
-              <input type="number" class="input sm" style="width:56px;text-align:center" data-six-ord="${idx}" value="${m.group || (idx + 1)}">
-            </label>
-            <button class="btn danger sm" data-six-del="${idx}">Remove</button>
-          </div>
+    <div class="grid2">
+      ${STATE.six.map((m, i) => `<div class="group-card">
+        <div class="card-top"><span>Match ${i + 1}</span><span>${E(addMinutesToTime(cfg.startTime, i * (cfg.intervalMin || 8)))}</span></div>
+        <div class="pair-row">
+          <span class="badge">Side A</span>
+          ${playerSelectHtml(m.a1, `data-six-i="${i}" data-six-f="a1"`)}
+          ${playerSelectHtml(m.a2, `data-six-i="${i}" data-six-f="a2"`)}
         </div>
-        <div class="grid2">
-          <div class="side-panel">
-            <div class="side-head"><span>Pair A</span><span>HCPs: ${sa.h1} / ${sa.h2}</span></div>
-            <div class="pair-row">
-              <select class="select sm" data-six-i="${idx}" data-six-f="a1">${playerOptions(m.a1)}</select>
-              <select class="select sm" data-six-i="${idx}" data-six-f="a2">${playerOptions(m.a2)}</select>
-            </div>
-            <div class="stroke-pills">
-              <span class="sp">1–6 Scr: ${sa.scr}</span>
-              <span class="sp">7–12 Alt: ${sa.alt}</span>
-              <span class="sp">13–18 BB: ${sa.bb1} / ${sa.bb2}</span>
-            </div>
-            ${renderDotStrip(course, sa.scr, sa.alt, sa.bb1, sa.bb2)}
-          </div>
-          <div class="side-panel">
-            <div class="side-head"><span>Pair B</span><span>HCPs: ${sb.h1} / ${sb.h2}</span></div>
-            <div class="pair-row">
-              <select class="select sm" data-six-i="${idx}" data-six-f="b1">${playerOptions(m.b1)}</select>
-              <select class="select sm" data-six-i="${idx}" data-six-f="b2">${playerOptions(m.b2)}</select>
-            </div>
-            <div class="stroke-pills">
-              <span class="sp">1–6 Scr: ${sb.scr}</span>
-              <span class="sp">7–12 Alt: ${sb.alt}</span>
-              <span class="sp">13–18 BB: ${sb.bb1} / ${sb.bb2}</span>
-            </div>
-            ${renderDotStrip(course, sb.scr, sb.alt, sb.bb1, sb.bb2)}
-          </div>
+        <div class="pair-row">
+          <span class="badge">Side B</span>
+          ${playerSelectHtml(m.b1, `data-six-i="${i}" data-six-f="b1"`)}
+          ${playerSelectHtml(m.b2, `data-six-i="${i}" data-six-f="b2"`)}
         </div>
-      </div>`;
-    }).join("")}
-
-    
+      </div>`).join("")}
+    </div>
   </section>`;
 
-  const getSixPayload = () => STATE.six.map(m => ({ ...m }));
-  const applySixPayload = (pl) => { STATE.six = pl; };
-
-  const runSixRandomizer = (keepPartners) => {
-    pushUndoSnapshot("six", getSixPayload());
-    SIX_CANDIDATES = generateSixCandidates(keepPartners);
-    if (SIX_CANDIDATES[0]?.matches) {
-      STATE.six = SIX_CANDIDATES[0].matches.map(x => ({ ...x }));
-      saveLocal(`Applied Six Shooter ${keepPartners ? "(partners kept)" : "(all randomized)"}`);
-    }
-    renderSixTab();
-  };
-
-  document.getElementById("rand-six-all").onclick = () => runSixRandomizer(false);
-  document.getElementById("rand-six-keep").onclick = () => runSixRandomizer(true);
-  document.querySelectorAll("[data-pick-six]").forEach(btn => {
-    btn.onclick = () => {
-      pushUndoSnapshot("six", getSixPayload());
-      const c = SIX_CANDIDATES[Number(btn.dataset.pickSix)];
-      if (c?.matches) { STATE.six = c.matches.map(x => ({ ...x })); saveLocal("Applied Six Shooter option"); renderSixTab(); }
-    };
-  });
-  document.getElementById("apply-six-order").onclick = () => {
-    pushUndoSnapshot("six", getSixPayload());
-    STATE.six.sort((a, b) => (Number(a.group) || 999) - (Number(b.group) || 999));
-    STATE.six.forEach((m, i) => { m.group = i + 1; m.match = i + 1; });
-    saveLocal("Reordered Six Shooter groups");
-    renderSixTab();
-  };
-  document.getElementById("clear-six-btn").onclick = () => {
-    if (!confirm("Clear all filled-in players from Friday AM Six Shooter?")) return;
-    pushUndoSnapshot("six", getSixPayload());
-    STATE.six.forEach(m => { m.a1 = ""; m.a2 = ""; m.b1 = ""; m.b2 = ""; });
-    SIX_CANDIDATES = [];
-    saveLocal("Cleared Six Shooter players");
-    renderSixTab();
-  };
-  document.getElementById("add-six-btn").onclick = () => {
-    pushUndoSnapshot("six", getSixPayload());
-    STATE.six.push({ match: STATE.six.length+1, group: STATE.six.length+1, a1: "", a2: "", b1: "", b2: "" });
-    saveLocal("Added Six Shooter match");
-    renderSixTab();
-  };
-  document.querySelectorAll("[data-six-ord]").forEach(el => {
-    el.onchange = () => { STATE.six[Number(el.dataset.sixOrd)].group = Number(el.value); saveLocal("Updated Six Shooter group #"); };
-  });
   document.querySelectorAll("[data-six-i]").forEach(el => {
     el.onchange = () => {
-      pushUndoSnapshot("six", getSixPayload());
-      const i = Number(el.dataset.sixI), f = el.dataset.sixF, val = el.value;
-      if (["a1","a2","b1","b2"].includes(f) && val) clearPlayerInSix(val);
-      STATE.six[i][f] = val;
-      saveLocal("Updated Six Shooter");
-      renderSixTab();
+      STATE.six[Number(el.dataset.sixI)][el.dataset.sixF] = el.value;
+      saveLocal("Updated Six Shooter pairing");
     };
   });
-  document.querySelectorAll("[data-six-del]").forEach(btn => {
-    btn.onclick = () => {
-      pushUndoSnapshot("six", getSixPayload());
-      STATE.six.splice(Number(btn.dataset.sixDel), 1);
-      STATE.six.forEach((m, i) => { m.match = i+1; m.group = i+1; });
-      saveLocal("Removed match");
-      renderSixTab();
-    };
-  });
-
-  wireSnapshotBarEvents("six", getSixPayload, applySixPayload, renderSixTab);
-}
-
-let SCR_CANDIDATES = [];
-
-function generateScrambleCandidates(keepTeamsTogether) {
-  const numT = Math.max(1, STATE.scramble.length);
-  const pairWeight = buildFridayPairCounts();
-  if (keepTeamsTogether) {
-    const existingTeams = STATE.scramble.map(t => (t.players || []).slice());
-    const candidates = [];
-    for (let c = 0; c < 3; c++) {
-      let bestTeams = null, bestPen = Infinity;
-      for (let att = 0; att < 250; att++) {
-        const shuf = shuffleArr(existingTeams);
-        const teams = STATE.scramble.map((orig, idx) => ({
-          ...orig,
-          rowOffset: idx,
-          group: idx + 1,
-          match: Math.floor(idx / 2) + 1,
-          players: (shuf[idx] || ["","","",""]).slice()
-        }));
-        const pen = scoreGroupsPenalty(teams.map(x => x.players), pairWeight);
-        if (pen < bestPen) { bestPen = pen; bestTeams = teams; }
-      }
-      candidates.push({ teams: bestTeams, repeats: Math.round(bestPen / 10) });
-    }
-    candidates.sort((a, b) => a.repeats - b.repeats);
-    return candidates;
-  }
-
-  const pool = activeInPlayers().map(p => p.name);
-  const candidates = [];
-  for (let c = 0; c < 3; c++) {
-    let bestTeams = null, bestPen = Infinity;
-    for (let att = 0; att < 250; att++) {
-      const shuf = shuffleArr(pool);
-      const teams = STATE.scramble.map((orig, idx) => {
-        const base = idx * 4;
-        return {
-          ...orig,
-          rowOffset: idx,
-          group: idx + 1,
-          match: Math.floor(idx / 2) + 1,
-          players: [shuf[base]||"", shuf[base+1]||"", shuf[base+2]||"", shuf[base+3]||""]
-        };
-      });
-      const pen = scoreGroupsPenalty(teams.map(x => x.players), pairWeight);
-      if (pen < bestPen) { bestPen = pen; bestTeams = teams; }
-    }
-    candidates.push({ teams: bestTeams, repeats: Math.round(bestPen / 10) });
-  }
-  candidates.sort((a, b) => a.repeats - b.repeats);
-  return candidates;
+  document.getElementById("clear-six-btn").onclick = () => {
+    STATE.six.forEach(m => { m.a1 = ""; m.a2 = ""; m.b1 = ""; m.b2 = ""; });
+    saveLocal("Cleared Six Shooter pairs");
+    renderSixTab();
+  };
 }
 
 function renderScrambleTab() {
-  const course = STATE.meta.rotation.friPm.course;
-  const tee = STATE.meta.rotation.friPm.tee;
-  const assigned = STATE.scramble.flatMap(t => t.players).filter(Boolean);
-  const unassigned = activeInPlayers().map(p => p.name).filter(n => !assigned.includes(n));
-  const shortestTurn = getShortestFridayTurnarounds(5);
-
+  const cfg = STATE.meta.rotation.scramble;
   document.getElementById("app").innerHTML = `<section class="panel">
     <div class="panel-head">
       <div>
-        <h2>Friday PM · Four-Man Scramble Teams (${E(course)} · ${E(tee)} Tees)</h2>
-        <p class="sub">Randomize all teams/matchups or keep 4-man teams together and shuffle matchups · Undo &amp; named snapshots supported below.</p>
+        <h2>Four-Man Scramble (Fri PM)</h2>
+        <p class="sub">${E(cfg.course)} · ${E(cfg.tee)} · Start ${E(addMinutesToTime(cfg.startTime, 0))} (${E(cfg.intervalMin)}m spacing)</p>
       </div>
-      <div style="display:flex;gap:6px;flex-wrap:wrap">
-        <button id="rand-scr-all" class="btn outline sm">Randomize All</button>
-        <button id="rand-scr-keep" class="btn outline sm">Keep Teams · Randomize Matchups</button>
-        <button id="apply-scr-order" class="btn outline sm">Apply Group Order</button>
-        <button id="clear-scr-btn" class="btn danger sm">Clear All Teams</button>
-        <button id="add-scr-btn" class="btn outline sm">+ Add Team</button>
-      </div>
+      <button id="clear-scr-btn" class="btn danger sm">Clear All Teams</button>
     </div>
-
-    ${SCR_CANDIDATES.length ? `<div class="opt-bar">
-      <span style="font-size:12px;font-weight:700">Options:</span>
-      ${SCR_CANDIDATES.map((c, ci) => `<button class="btn outline sm" data-pick-scr="${ci}">Option ${ci+1} (${c.repeats} repeat${c.repeats===1?"":"s"})</button>`).join("")}
-    </div>` : ""}
-
-    ${shortestTurn.length ? `<div class="alert warn"><b>Shortest Friday Turnarounds (Top ${shortestTurn.length} tightest · 4.5h AM round):</b> ${shortestTurn.map(x => `${E(x.player)} (${x.amTime} → ${x.pmTime}, ${x.gapHrs}h tee-to-tee / ${x.freeHrs}h post-round)`).join(" · ")}</div>` : ""}
-    ${unassigned.length ? `<div class="alert warn">Unassigned "In" players for Fri PM (${unassigned.length}): ${unassigned.map(E).join(", ")}</div>` : ""}
-
-    ${renderSnapshotBarHtml("scramble", "Fri PM Scramble")}
     <div class="grid2">
-      ${STATE.scramble.map((t, idx) => {
-        const calc = calcScrambleHcp(t.players);
-        const opp = STATE.cup.active ? STATE.scramble[idx % 2 === 0 ? idx + 1 : idx - 1] : null;
-        const diff = opp ? (calc.rounded - calcScrambleHcp(opp.players).rounded) : null;
-        const tt = getGroupTeeTime("friPm", idx);
-        return `<div class="card">
-          <div class="card-top">
-            <span class="card-title">Team #${idx + 1} · ${E(tt)} ${STATE.cup.active ? `· Match ${Math.floor(idx / 2) + 1}` : ""}</span>
-            <div style="display:flex;gap:6px;align-items:center">
-              <label style="font-size:11px;font-weight:800;color:var(--muted)">Group #:
-                <input type="number" class="input sm" style="width:52px;text-align:center" data-scr-ord="${idx}" value="${t.group || (idx + 1)}">
-              </label>
-              <select class="select sm" data-scr-i="${idx}" data-scr-f="cupSide">
-                <option value="Team A" ${t.cupSide === "Team A" ? "selected" : ""}>Team A</option>
-                <option value="Team B" ${t.cupSide === "Team B" ? "selected" : ""}>Team B</option>
-                <option value="Field" ${t.cupSide === "Field" ? "selected" : ""}>Field</option>
-              </select>
-              <button class="btn danger sm" data-scr-del="${idx}">✕</button>
-            </div>
-          </div>
-          <div class="pair-row">
-            ${[0,1,2,3].map(pi => `<select class="select sm" data-scr-i="${idx}" data-scr-p="${pi}">${playerOptions(t.players[pi] || "")}</select>`).join("")}
-          </div>
-          <div class="stroke-pills">
-            <span class="sp">Exact: ${calc.exact.toFixed(2)}</span>
-            <span class="sp">Strokes: ${calc.rounded}</span>
-            ${diff !== null ? `<span class="sp">vs Opp: ${diff > 0 ? "+" + diff : diff} str</span>` : ""}
-          </div>
-        </div>`;
-      }).join("")}
+      ${STATE.scramble.map((t, i) => `<div class="group-card">
+        <div class="card-top"><span>Team ${i + 1}</span><span>${E(addMinutesToTime(cfg.startTime, i * (cfg.intervalMin || 9)))}</span></div>
+        <div class="grid2">
+          ${[0,1,2,3].map(slot => playerSelectHtml((t.players || [])[slot] || "", `data-scr-t="${i}" data-scr-s="${slot}"`)).join("")}
+        </div>
+      </div>`).join("")}
     </div>
-
-    
   </section>`;
 
-  const getScrPayload = () => STATE.scramble.map(t => ({ ...t, players: (t.players || []).slice() }));
-  const applyScrPayload = (pl) => { STATE.scramble = pl; };
-
-  const runScrRandomizer = (keepTeams) => {
-    pushUndoSnapshot("scramble", getScrPayload());
-    SCR_CANDIDATES = generateScrambleCandidates(keepTeams);
-    if (SCR_CANDIDATES[0]?.teams) {
-      STATE.scramble = SCR_CANDIDATES[0].teams.map(x => ({ ...x, players: x.players.slice() }));
-      saveLocal(`Applied Scramble ${keepTeams ? "(teams kept)" : "(all randomized)"}`);
-    }
-    renderScrambleTab();
-  };
-
-  document.getElementById("rand-scr-all").onclick = () => runScrRandomizer(false);
-  document.getElementById("rand-scr-keep").onclick = () => runScrRandomizer(true);
-  document.querySelectorAll("[data-pick-scr]").forEach(btn => {
-    btn.onclick = () => {
-      pushUndoSnapshot("scramble", getScrPayload());
-      const c = SCR_CANDIDATES[Number(btn.dataset.pickScr)];
-      if (c?.teams) { STATE.scramble = c.teams.map(x => ({ ...x, players: x.players.slice() })); saveLocal("Applied Scramble option"); renderScrambleTab(); }
-    };
-  });
-  document.getElementById("apply-scr-order").onclick = () => {
-    pushUndoSnapshot("scramble", getScrPayload());
-    STATE.scramble.sort((a, b) => (Number(a.group) || 999) - (Number(b.group) || 999));
-    STATE.scramble.forEach((t, i) => { t.rowOffset = i; t.group = i + 1; t.match = Math.floor(i/2) + 1; });
-    saveLocal("Reordered Scramble groups");
-    renderScrambleTab();
-  };
-  document.getElementById("clear-scr-btn").onclick = () => {
-    if (!confirm("Clear all filled-in players from Friday PM Scramble?")) return;
-    pushUndoSnapshot("scramble", getScrPayload());
-    STATE.scramble.forEach(t => t.players = ["", "", "", ""]);
-    SCR_CANDIDATES = [];
-    saveLocal("Cleared Scramble players");
-    renderScrambleTab();
-  };
-  document.getElementById("add-scr-btn").onclick = () => {
-    pushUndoSnapshot("scramble", getScrPayload());
-    STATE.scramble.push({ rowOffset: STATE.scramble.length, group: STATE.scramble.length+1, match: Math.floor(STATE.scramble.length/2)+1, cupSide: "Field", players: ["","","",""] });
-    saveLocal("Added Scramble team");
-    renderScrambleTab();
-  };
-  document.querySelectorAll("[data-scr-ord]").forEach(el => {
-    el.onchange = () => { STATE.scramble[Number(el.dataset.scrOrd)].group = Number(el.value); saveLocal("Updated Scramble group #"); };
-  });
-  document.querySelectorAll("[data-scr-i]").forEach(el => {
+  document.querySelectorAll("[data-scr-t]").forEach(el => {
     el.onchange = () => {
-      pushUndoSnapshot("scramble", getScrPayload());
-      const i = Number(el.dataset.scrI);
-      if (el.dataset.scrP !== undefined) {
-        const val = el.value;
-        if (val) clearPlayerInScramble(val);
-        STATE.scramble[i].players[Number(el.dataset.scrP)] = val;
-      } else {
-        STATE.scramble[i][el.dataset.scrF] = el.value;
-      }
-      saveLocal("Updated Scramble");
-      renderScrambleTab();
+      const ti = Number(el.dataset.scrT);
+      const si = Number(el.dataset.scrS);
+      STATE.scramble[ti].players[si] = el.value;
+      saveLocal("Updated Scramble team");
     };
   });
-  document.querySelectorAll("[data-scr-del]").forEach(btn => {
-    btn.onclick = () => {
-      pushUndoSnapshot("scramble", getScrPayload());
-      STATE.scramble.splice(Number(btn.dataset.scrDel), 1);
-      STATE.scramble.forEach((t, i) => { t.rowOffset = i; t.group = i+1; t.match = Math.floor(i/2)+1; });
-      saveLocal("Removed team");
-      renderScrambleTab();
-    };
-  });
-
-  wireSnapshotBarEvents("scramble", getScrPayload, applyScrPayload, renderScrambleTab);
+  document.getElementById("clear-scr-btn").onclick = () => {
+    STATE.scramble.forEach(t => { t.players = ["","","",""]; });
+    saveLocal("Cleared Scramble teams");
+    renderScrambleTab();
+  };
 }
 
-let SAT_CANDIDATES = [];
-
 function renderSaturdayTab() {
-  const course = STATE.meta.rotation.sat.course;
-  const tee = STATE.meta.rotation.sat.tee;
-  const assigned = STATE.saturday.flatMap(s => [s.aName, s.bName]).filter(Boolean);
-  const unassigned = activeInPlayers().map(p => p.name).filter(n => !assigned.includes(n));
-  const friCounts = buildFridayPairCounts();
-  const groupNums = [...new Set(STATE.saturday.map(s => s.group))].sort((a, b) => a - b);
-
+  const cfg = STATE.meta.rotation.saturday;
   document.getElementById("app").innerHTML = `<section class="panel">
     <div class="panel-head">
       <div>
-        <h2>Saturday · Foursomes &amp; 1v1 Matches (${E(course)} · ${E(tee)} Tees)</h2>
-        <p class="sub">Tee times auto-calculated from Sat Start &amp; interval above · Undo &amp; named snapshots supported below.</p>
+        <h2>Saturday Singles</h2>
+        <p class="sub">${E(cfg.course)} · ${E(cfg.tee)} · Start ${E(addMinutesToTime(cfg.startTime, 0))} (${E(cfg.intervalMin)}m spacing)</p>
       </div>
-      <div style="display:flex;gap:8px;flex-wrap:wrap">
-        <button id="apply-sat-order" class="btn outline sm">Apply Group Order</button>
-        <button id="rand-sat-btn" class="btn outline sm">Generate Low-Repeat Options</button>
-        <button id="clear-sat-btn" class="btn danger sm">Clear All Groups</button>
-        <button id="add-sat-grp" class="btn outline sm">+ Add Foursome</button>
-      </div>
+      <button id="clear-sat-btn" class="btn danger sm">Clear All Groups</button>
     </div>
-
-    ${SAT_CANDIDATES.length ? `<div class="opt-bar">
-      <span style="font-size:12px;font-weight:700">Options:</span>
-      ${SAT_CANDIDATES.map((c, ci) => `<button class="btn outline sm" data-pick-sat="${ci}">Option ${ci+1} (${c.repeats} repeat${c.repeats===1?"":"s"})</button>`).join("")}
-    </div>` : ""}
-
-    ${unassigned.length ? `<div class="alert warn">Unassigned "In" players for Saturday (${unassigned.length}): ${unassigned.map(E).join(", ")}</div>` : ""}
-
-    ${renderSnapshotBarHtml("saturday", "Saturday")}
     <div class="grid2">
-      ${groupNums.map((gNum, gi) => {
-        const rows = STATE.saturday.map((s, idx) => ({ s, idx })).filter(x => x.s.group === gNum);
-        const members = rows.flatMap(x => [x.s.aName, x.s.bName]).filter(Boolean);
-        const repeats = [];
-        for (let i = 0; i < members.length; i++) {
-          for (let j = i + 1; j < members.length; j++) {
-            const key = [members[i], members[j]].sort().join(" || ");
-            if (friCounts[key]) repeats.push(`${members[i].split(" ")[0]} & ${members[j].split(" ")[0]} (Fri ×${friCounts[key]})`);
-          }
-        }
-
-        const m1 = rows[0]?.s || { aName: "", bName: "" };
-        const m2 = rows[1]?.s || { aName: "", bName: "" };
-        const hA1 = getHcp(m1.aName), hB1 = getHcp(m1.bName);
-        const hA2 = getHcp(m2.aName), hB2 = getHcp(m2.bName);
-        const tt = getGroupTeeTime("sat", gi);
-
-        return `<div class="card">
-          <div class="card-top">
-            <span class="card-title">Saturday · ${E(tt)}</span>
-            <label style="font-size:11px;font-weight:800;color:var(--muted)">Group #:
-              <input type="number" class="input sm" style="width:56px;text-align:center" data-sat-grp-ord="${gNum}" value="${gNum}">
-            </label>
-          </div>
-          ${rows.map(({ s, idx }) => `<div class="pair-row" style="margin-bottom:6px">
-            <select class="select sm" data-sat-i="${idx}" data-sat-f="aName">${playerOptions(s.aName)}</select>
-            <select class="select sm" data-sat-i="${idx}" data-sat-f="bName">${playerOptions(s.bName)}</select>
-          </div>`).join("")}
-
-          <div class="singles-box">
-            <div style="font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:#8a6a2e;margin-bottom:2px">1v1 Matches (Linked HCP)</div>
-            <div class="singles-line">
-              <span>${E(m1.aName || "TBD")} (<b>${hA1}</b>) vs ${E(m1.bName || "TBD")} (<b>${hB1}</b>)</span>
-              <span>${m1.aName && m1.bName ? `Diff: <b>${Math.abs(hA1 - hB1)}</b>` : ""}</span>
-            </div>
-            <div class="singles-line">
-              <span>${E(m2.aName || "TBD")} (<b>${hA2}</b>) vs ${E(m2.bName || "TBD")} (<b>${hB2}</b>)</span>
-              <span>${m2.aName && m2.bName ? `Diff: <b>${Math.abs(hA2 - hB2)}</b>` : ""}</span>
-            </div>
-          </div>
-
-          <div style="margin-top:6px">
-            ${repeats.length
-              ? repeats.map(r => `<span class="badge rep">Repeat: ${E(r)}</span>`).join("")
-              : `<span class="badge ok">Zero Fri repeats in group</span>`}
-          </div>
-        </div>`;
-      }).join("")}
+      ${STATE.saturday.map((g, i) => `<div class="group-card">
+        <div class="card-top"><span>Group ${i + 1}</span><span>${E(addMinutesToTime(cfg.startTime, i * (cfg.intervalMin || 8)))}</span></div>
+        <div class="pair-row">
+          <span class="badge">Match A</span>
+          ${playerSelectHtml(g.m1a, `data-sat-i="${i}" data-sat-f="m1a"`)}
+          ${playerSelectHtml(g.m1b, `data-sat-i="${i}" data-sat-f="m1b"`)}
+        </div>
+        <div class="pair-row">
+          <span class="badge">Match B</span>
+          ${playerSelectHtml(g.m2a, `data-sat-i="${i}" data-sat-f="m2a"`)}
+          ${playerSelectHtml(g.m2b, `data-sat-i="${i}" data-sat-f="m2b"`)}
+        </div>
+      </div>`).join("")}
     </div>
-
-    
   </section>`;
 
-  const getSatPayload = () => STATE.saturday.map(s => ({ ...s }));
-  const applySatPayload = (pl) => { STATE.saturday = pl; };
-
-  const applySatGroups = (groups, labelMsg) => {
-    const nextSat = [];
-    groups.forEach((gMembers, gi) => {
-      const gNum = gi + 1;
-      nextSat.push({ singles: nextSat.length + 1, group: gNum, aName: gMembers[0] || "", bName: gMembers[1] || "" });
-      nextSat.push({ singles: nextSat.length + 1, group: gNum, aName: gMembers[2] || "", bName: gMembers[3] || "" });
-    });
-    STATE.saturday = nextSat;
-    saveLocal(labelMsg);
-    renderSaturdayTab();
-  };
-
-  document.getElementById("apply-sat-order").onclick = () => {
-    pushUndoSnapshot("saturday", getSatPayload());
-    const orderedNums = groupNums.slice().sort((a, b) => a - b);
-    const nextSat = [];
-    orderedNums.forEach((oldG, newIdx) => {
-      const rows = STATE.saturday.filter(s => s.group === oldG);
-      rows.forEach(r => nextSat.push({ ...r, group: newIdx + 1, singles: nextSat.length + 1 }));
-    });
-    STATE.saturday = nextSat;
-    saveLocal("Reordered Saturday groups");
-    renderSaturdayTab();
-  };
-  document.getElementById("rand-sat-btn").onclick = () => {
-    pushUndoSnapshot("saturday", getSatPayload());
-    const pool = activeInPlayers().map(p => p.name);
-    const numG = Math.max(1, groupNums.length || Math.ceil(pool.length / 4));
-    const friCounts = buildFridayPairCounts();
-    SAT_CANDIDATES = optimizeLowRepeatCandidates(pool, numG, friCounts, 3);
-    if (SAT_CANDIDATES[0]?.groups) {
-      applySatGroups(SAT_CANDIDATES[0].groups, `Applied Saturday Option 1 (${SAT_CANDIDATES[0].repeats} repeats)`);
-    }
-  };
-  document.querySelectorAll("[data-pick-sat]").forEach(btn => {
-    btn.onclick = () => {
-      pushUndoSnapshot("saturday", getSatPayload());
-      const c = SAT_CANDIDATES[Number(btn.dataset.pickSat)];
-      if (c?.groups) applySatGroups(c.groups, `Applied Saturday option (${c.repeats} repeats)`);
+  document.querySelectorAll("[data-sat-i]").forEach(el => {
+    el.onchange = () => {
+      STATE.saturday[Number(el.dataset.satI)][el.dataset.satF] = el.value;
+      saveLocal("Updated Saturday group");
     };
   });
   document.getElementById("clear-sat-btn").onclick = () => {
-    if (!confirm("Clear all filled-in players from Saturday Groups?")) return;
-    pushUndoSnapshot("saturday", getSatPayload());
-    STATE.saturday.forEach(s => { s.aName = ""; s.bName = ""; });
-    SAT_CANDIDATES = [];
-    saveLocal("Cleared Saturday players");
+    STATE.saturday.forEach(g => { g.m1a = ""; g.m1b = ""; g.m2a = ""; g.m2b = ""; });
+    saveLocal("Cleared Saturday groups");
     renderSaturdayTab();
   };
-  document.getElementById("add-sat-grp").onclick = () => {
-    pushUndoSnapshot("saturday", getSatPayload());
-    const nextG = groupNums.length ? Math.max(...groupNums) + 1 : 1;
-    STATE.saturday.push({ singles: STATE.saturday.length+1, group: nextG, aName: "", bName: "" });
-    STATE.saturday.push({ singles: STATE.saturday.length+1, group: nextG, aName: "", bName: "" });
-    saveLocal("Added Saturday foursome");
-    renderSaturdayTab();
-  };
-  document.querySelectorAll("[data-sat-grp-ord]").forEach(el => {
-    el.onchange = () => {
-      const oldG = Number(el.dataset.satGrpOrd), newG = Number(el.value);
-      STATE.saturday.forEach(s => { if (s.group === oldG) s.group = newG; });
-      saveLocal("Updated Saturday group #");
-    };
-  });
-  document.querySelectorAll("[data-sat-i]").forEach(el => {
-    el.onchange = () => {
-      pushUndoSnapshot("saturday", getSatPayload());
-      const i = Number(el.dataset.satI), f = el.dataset.satF, val = el.value;
-      if (val) clearPlayerInSaturday(val);
-      STATE.saturday[i][f] = val;
-      saveLocal("Updated Saturday group");
-      renderSaturdayTab();
-    };
-  });
-
-  wireSnapshotBarEvents("saturday", getSatPayload, applySatPayload, renderSaturdayTab);
 }
 
-function renderContestsTab() {
-  if (!STATE.contests) {
-    STATE.contests = {
-      friPm: [{ type: "Long Drive", hole: "4" }, { type: "Long Drive", hole: "17" }, { type: "Closest to Pin", hole: "6" }, { type: "Closest to Pin", hole: "13" }],
-      sat:   [{ type: "Long Drive", hole: "7" }, { type: "Long Drive", hole: "10" }, { type: "Closest to Pin", hole: "3" }, { type: "Closest to Pin", hole: "17" }]
-    };
-  }
-  const renderBlock = (key, title, crsObj) => {
-    const pars = (COURSES[crsObj.course] || COURSES["Founders"]).par;
-    const activeHoles = new Set((STATE.contests[key] || []).map(c => Number(c.hole)));
-
-    const ldButtons = [];
-    const ctpButtons = [];
-    pars.forEach((pv, idx) => {
-      const hNum = idx + 1;
-      const isPicked = activeHoles.has(hNum);
-      if (pv === 3) {
-        ctpButtons.push(`<button type="button" class="hole-btn ${isPicked ? "picked" : ""}" data-toggle-c-k="${key}" data-toggle-c-type="Closest to Pin" data-toggle-c-hole="${hNum}">#${hNum} ${isPicked ? "✓" : ""}</button>`);
-      } else {
-        ldButtons.push(`<button type="button" class="hole-btn ${isPicked ? "picked" : ""}" data-toggle-c-k="${key}" data-toggle-c-type="Long Drive" data-toggle-c-hole="${hNum}">#${hNum} (P${pv}) ${isPicked ? "✓" : ""}</button>`);
-      }
-    });
-
-    return `<div class="card">
-      <div class="card-top">
-        <span class="card-title">${E(title)} — ${E(crsObj.course)} (${E(crsObj.tee)} Tees)</span>
-      </div>
-      <div class="singles-box" style="margin-bottom:10px">
-        <div style="margin-bottom:6px"><b>Click eligible Long Drive holes (Par 4/5):</b><div style="margin-top:4px">${ldButtons.join("")}</div></div>
-        <div><b>Click eligible CTP holes (Par 3):</b><div style="margin-top:4px">${ctpButtons.join("")}</div></div>
-      </div>
-      <div class="table-wrap"><table>
-        <thead><tr><th>Contest</th><th class="ctr">Hole #</th><th class="ctr">Remove</th></tr></thead>
-        <tbody>
-          ${STATE.contests[key].map((c, idx) => `<tr>
-            <td>
-              <select class="select sm" data-c-k="${key}" data-c-i="${idx}" data-c-f="type">
-                <option value="Long Drive" ${c.type === "Long Drive" ? "selected" : ""}>Long Drive</option>
-                <option value="Closest to Pin" ${c.type === "Closest to Pin" ? "selected" : ""}>Closest to Pin</option>
-              </select>
-            </td>
-            <td class="ctr"><input type="number" min="1" max="18" class="input sm" style="width:62px;text-align:center" data-c-k="${key}" data-c-i="${idx}" data-c-f="hole" value="${E(c.hole)}"></td>
-            <td class="ctr"><button class="btn danger sm" data-del-c-k="${key}" data-del-c-i="${idx}">✕</button></td>
-          </tr>`).join("")}
-        </tbody>
-      </table></div>
-    </div>`;
-  };
-
+function renderThursdayTab() {
+  const cfg = STATE.meta.rotation.thu;
   document.getElementById("app").innerHTML = `<section class="panel">
-    <h2>Long Drive &amp; Closest to the Pin Setup</h2>
-    <p class="sub">Click any eligible hole button to add or remove it from the round's contest list. Setup only—no winner fields.</p>
+    <div class="panel-head">
+      <div>
+        <h2>Thursday Warm-Up</h2>
+        <p class="sub">${E(cfg.course)} · ${E(cfg.tee)} · Start ${E(addMinutesToTime(cfg.startTime, 0))} (${E(cfg.intervalMin)}m spacing)</p>
+      </div>
+    </div>
     <div class="grid2">
-      ${renderBlock("friPm", "Friday PM Scramble", STATE.meta.rotation.friPm)}
-      ${renderBlock("sat", "Saturday Championship", STATE.meta.rotation.sat)}
+      ${STATE.thuGroups.map((g, i) => `<div class="group-card">
+        <div class="card-top"><span>Group ${i + 1}</span><span>${E(addMinutesToTime(cfg.startTime, i * (cfg.intervalMin || 10)))}</span></div>
+        <div class="grid2">
+          ${[0,1,2,3].map(slot => playerSelectHtml((g.players || [])[slot] || "", `data-thu-g="${i}" data-thu-s="${slot}"`)).join("")}
+        </div>
+      </div>`).join("")}
     </div>
   </section>`;
 
-  document.querySelectorAll("[data-toggle-c-k]").forEach(btn => {
-    btn.onclick = () => {
-      const k = btn.dataset.toggleCK;
-      const holeStr = String(btn.dataset.toggleCHole);
-      const cType = btn.dataset.toggleCType;
-      const existingIdx = STATE.contests[k].findIndex(item => String(item.hole) === holeStr);
-      if (existingIdx >= 0) {
-        STATE.contests[k].splice(existingIdx, 1);
-        saveLocal(`Removed hole #${holeStr} contest`);
-      } else {
-        STATE.contests[k].push({ type: cType, hole: holeStr });
-        saveLocal(`Selected hole #${holeStr} (${cType})`);
-      }
-      renderContestsTab();
+  document.querySelectorAll("[data-thu-g]").forEach(el => {
+    el.onchange = () => {
+      STATE.thuGroups[Number(el.dataset.thuG)].players[Number(el.dataset.thuS)] = el.value;
+      saveLocal("Updated Thursday group");
     };
-  });
-  document.querySelectorAll("[data-c-k]").forEach(el => {
-    el.onchange = () => { STATE.contests[el.dataset.cK][Number(el.dataset.cI)][el.dataset.cF] = el.value; saveLocal("Updated LD/CTP"); renderContestsTab(); };
-  });
-  document.querySelectorAll("[data-del-c-k]").forEach(btn => {
-    btn.onclick = () => { STATE.contests[btn.dataset.delCK].splice(Number(btn.dataset.delCI), 1); saveLocal("Removed contest hole"); renderContestsTab(); };
   });
 }
 
 function renderLodgingTab() {
-  const inPlayers = activeInPlayers();
-  const thuAssigned = STATE.lodging.flatMap(r => r.thu).filter(Boolean);
-  const friAssigned = STATE.lodging.flatMap(r => r.fri).filter(Boolean);
-  const thuExpected = inPlayers.filter(p => p.arrival === "Thu Playing" || p.arrival === "Thu Not Playing").map(p => p.name);
-  const friExpected = inPlayers.map(p => p.name);
-  const thuMissing = thuExpected.filter(n => !thuAssigned.includes(n));
-  const friMissing = friExpected.filter(n => !friAssigned.includes(n));
-
   document.getElementById("app").innerHTML = `<section class="panel">
     <div class="panel-head">
       <div>
-        <h2>Lodging Consolidation (2 Bldgs · 2 Floors · 4 Rooms/Floor · 2/Room Target)</h2>
-        <p class="sub">Consolidate Thursday rooms into Friday first so players don't switch rooms; selecting a player auto-moves them from any other room that night.</p>
-      </div>
-      <div style="display:flex;gap:8px">
-        <button id="consolidate-thu-btn" class="btn outline sm">Consolidate Thu → Fri</button>
-        <button id="clear-lod-btn" class="btn danger sm">Clear Rooms</button>
-        <button onclick="window.print()" class="btn sm no-print">Print Lodging</button>
+        <h2>Lodging &amp; Room Assignments</h2>
+        <p class="sub">Track Thursday and Friday room assignments.</p>
       </div>
     </div>
-
-    <div class="stats-row">
-      <div class="stat-chip"><b>${thuAssigned.length}</b> / ${thuExpected.length} Thu Assigned</div>
-      <div class="stat-chip"><b>${friAssigned.length}</b> / ${friExpected.length} Fri Assigned</div>
-      <div class="stat-chip"><b>${STATE.lodging.filter(r => r.fri.filter(Boolean).length > 2).length}</b> 3-Person Fri Rooms</div>
-    </div>
-
-    ${thuMissing.length ? `<div class="alert warn">Unassigned Thursday arrivals (${thuMissing.length}): ${thuMissing.map(E).join(", ")}</div>` : ""}
-    ${friMissing.length ? `<div class="alert warn">Unassigned Friday players (${friMissing.length}): ${friMissing.map(E).join(", ")}</div>` : ""}
-
     <div class="grid2">
-      ${STATE.lodging.map((rm, idx) => {
-        const friCount = rm.fri.filter(Boolean).length;
-        const carriesOver = rm.thu[0] && rm.fri.includes(rm.thu[0]);
-        return `<div class="room-card">
-          <div class="room-hdr">
-            <span>Bldg ${rm.bldg} · Floor ${rm.floor} · Room ${rm.room}</span>
-            <span>
-              ${friCount > 2 ? `<span class="badge rep">Fri 3-Up</span>` : ""}
-              ${carriesOver ? `<span class="badge ok">Consolidated</span>` : ""}
-            </span>
-          </div>
-          <div class="room-col-lbl">Thursday (2/Room)</div>
-          <div class="pair-row" style="margin-bottom:4px">
-            <select class="select sm" data-lod-i="${idx}" data-lod-arr="thu" data-lod-s="0">${playerOptions(rm.thu[0] || "")}</select>
-            <select class="select sm" data-lod-i="${idx}" data-lod-arr="thu" data-lod-s="1">${playerOptions(rm.thu[1] || "")}</select>
-          </div>
-          <div class="room-col-lbl">Friday (2/Room Target · 3rd Optional)</div>
-          <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:5px">
-            <select class="select sm" data-lod-i="${idx}" data-lod-arr="fri" data-lod-s="0">${playerOptions(rm.fri[0] || "")}</select>
-            <select class="select sm" data-lod-i="${idx}" data-lod-arr="fri" data-lod-s="1">${playerOptions(rm.fri[1] || "")}</select>
-            <select class="select sm" data-lod-i="${idx}" data-lod-arr="fri" data-lod-s="2">${playerOptions(rm.fri[2] || "")}</select>
-          </div>
-        </div>`;
-      }).join("")}
+      ${["thu","fri"].map(night => `<div class="side-panel">
+        <div class="side-head"><span>${night === "thu" ? "Thursday Night Rooms" : "Friday Night Rooms"}</span></div>
+        ${(STATE.lodging[night] || []).map((r, ri) => `<div class="pair-row">
+          <span class="badge">${E(r.room)}</span>
+          <input class="input sm" style="flex:1" data-lod-n="${night}" data-lod-i="${ri}" value="${E((r.occupants || []).join(", "))}" placeholder="Occupants (comma-separated)">
+        </div>`).join("")}
+      </div>`).join("")}
     </div>
   </section>`;
 
-  document.getElementById("consolidate-thu-btn").onclick = () => {
-    STATE.lodging.forEach(rm => {
-      if (rm.thu[0] && !rm.fri.includes(rm.thu[0])) { clearPlayerInLodging("fri", rm.thu[0]); rm.fri[0] = rm.thu[0]; }
-      if (rm.thu[1] && !rm.fri.includes(rm.thu[1])) { clearPlayerInLodging("fri", rm.thu[1]); rm.fri[1] = rm.thu[1]; }
-    });
-    saveLocal("Consolidated Thursday rooms into Friday");
-    renderLodgingTab();
-  };
-  document.getElementById("clear-lod-btn").onclick = () => {
-    if (!confirm("Clear all room assignments?")) return;
-    STATE.lodging.forEach(rm => { rm.thu = ["", ""]; rm.fri = ["", "", ""]; });
-    saveLocal("Cleared rooms");
-    renderLodgingTab();
-  };
-  document.querySelectorAll("[data-lod-i]").forEach(el => {
+  document.querySelectorAll("[data-lod-n]").forEach(el => {
     el.onchange = () => {
-      const i = Number(el.dataset.lodI), arr = el.dataset.lodArr, s = Number(el.dataset.lodS), val = el.value;
-      if (val) clearPlayerInLodging(arr, val);
-      STATE.lodging[i][arr][s] = val;
-      saveLocal("Updated room");
-      renderLodgingTab();
+      const n = el.dataset.lodN;
+      const i = Number(el.dataset.lodI);
+      STATE.lodging[n][i].occupants = el.value.split(",").map(s => s.trim()).filter(Boolean);
+      saveLocal("Updated lodging room");
     };
   });
-}
-
-let CART_EDIT_GROUP = null; // format: `${roundKey}:${gIdx}` or null
-
-function getDefaultCartPairingsForRound(roundKey) {
-  const d = STATE.dates || { thu: "Thu 7/8", fri: "Fri 7/9", sat: "Sat 7/10" };
-  const ts = STATE.teeSchedule || {
-    thu:   { start: "1:10 PM", interval: 9 },
-    friAm: { start: "7:15 AM", interval: 9 },
-    friPm: { start: "1:30 PM", interval: 9 },
-    sat:   { start: "7:30 AM", interval: 9 }
-  };
-  const thuCrs = (STATE.meta.rotation.thu || { course: "Founders" }).course;
-
-  if (roundKey === "thu") {
-    const gList = STATE.thursday.filter(g => (g.players || []).some(Boolean));
-    return {
-      key: "thu",
-      headerLine: `Monahan Group · ${d.thu} · Start ${ts.thu.start} · ${thuCrs}`,
-      groups: gList.map((g, i) => ({
-        label: `Group ${i + 1}`,
-        c1: [g.players[0] || "", g.players[1] || ""],
-        c2: [g.players[2] || "", g.players[3] || ""]
-      }))
-    };
-  }
-
-  if (roundKey === "six") {
-    // Default Fri AM Six Shooter to Cup teammates (Pair A together in Cart 1, Pair B together in Cart 2)
-    return {
-      key: "six",
-      headerLine: `Monahan Group · ${d.fri} (AM) · Start ${ts.friAm.start} · ${STATE.meta.rotation.friAm.course}`,
-      groups: STATE.six.map((m, i) => ({
-        label: `Group ${i + 1}`,
-        c1: [m.a1 || "", m.a2 || ""],
-        c2: [m.b1 || "", m.b2 || ""]
-      }))
-    };
-  }
-
-  if (roundKey === "scramble") {
-    const scrGroups = [];
-    for (let i = 0; i < STATE.scramble.length; i += 2) {
-      const t1 = STATE.scramble[i], t2 = STATE.scramble[i + 1];
-      if (t1) {
-        const p1 = t1.players || [];
-        scrGroups.push({ label: `Group ${scrGroups.length + 1}`, c1: [p1[0] || "", p1[1] || ""], c2: [p1[2] || "", p1[3] || ""] });
-      }
-      if (t2) {
-        const p2 = t2.players || [];
-        scrGroups.push({ label: `Group ${scrGroups.length + 1}`, c1: [p2[0] || "", p2[1] || ""], c2: [p2[2] || "", p2[3] || ""] });
-      }
-    }
-    return {
-      key: "scramble",
-      headerLine: `Monahan Group · ${d.fri} (PM) · Start ${ts.friPm.start} · ${STATE.meta.rotation.friPm.course}`,
-      groups: scrGroups
-    };
-  }
-
-  // Default Saturday carts to Cup teammates (rows[0].aName & rows[1].aName in Cart 1; rows[0].bName & rows[1].bName in Cart 2)
-  const gNums = [...new Set(STATE.saturday.map(s => s.group))].sort((a, b) => a - b);
-  return {
-    key: "saturday",
-    headerLine: `Monahan Group · ${d.sat} · Start ${ts.sat.start} · ${STATE.meta.rotation.sat.course}`,
-    groups: gNums.map((gn, gi) => {
-      const rows = STATE.saturday.filter(s => s.group === gn);
-      return {
-        label: `Group ${gi + 1}`,
-        c1: [rows[0]?.aName || "", rows[1]?.aName || ""],
-        c2: [rows[0]?.bName || "", rows[1]?.bName || ""]
-      };
-    })
-  };
-}
-
-function getAllCartSpecs() {
-  if (!STATE.cartOverrides) STATE.cartOverrides = {};
-  const roundKeys = ["thu", "six", "scramble", "saturday"];
-  return roundKeys.map(rk => {
-    const base = getDefaultCartPairingsForRound(rk);
-    const ovMap = STATE.cartOverrides[rk] || {};
-    const groups = base.groups.map((g, gi) => {
-      const ov = ovMap[gi];
-      if (!ov) return g;
-      return {
-        label: g.label,
-        c1: [ov.c1?.[0] ?? g.c1[0], ov.c1?.[1] ?? g.c1[1]],
-        c2: [ov.c2?.[0] ?? g.c2[0], ov.c2?.[1] ?? g.c2[1]]
-      };
-    });
-    return { ...base, groups };
-  });
-}
-
-function getGroupPoolPlayers(roundKey, gIdx, fallbackPairA, fallbackPairB) {
-  let pool = [];
-  if (roundKey === "thu") {
-    const activeThu = STATE.thursday.filter(g => (g.players || []).some(Boolean));
-    pool = (activeThu[gIdx]?.players || []).filter(Boolean);
-  } else if (roundKey === "six") {
-    const m = STATE.six[gIdx] || {};
-    pool = [m.a1, m.a2, m.b1, m.b2].filter(Boolean);
-  } else if (roundKey === "scramble") {
-    // Each cart-sheet group in Scramble corresponds to a 4-man team
-    const t = STATE.scramble[gIdx];
-    pool = (t?.players || []).filter(Boolean);
-  } else if (roundKey === "saturday") {
-    const gNums = [...new Set(STATE.saturday.map(s => s.group))].sort((a, b) => a - b);
-    const gn = gNums[gIdx];
-    const rows = STATE.saturday.filter(s => s.group === gn);
-    pool = rows.flatMap(r => [r.aName, r.bName]).filter(Boolean);
-  }
-
-  // Fallback to whatever players are currently in that foursome's carts if needed
-  const combined = [...pool, ...(fallbackPairA || []), ...(fallbackPairB || [])].filter(Boolean);
-  return [...new Set(combined)];
-}
-
-function foursomeOptions(selected, poolNames) {
-  const names = poolNames.slice();
-  if (selected && !names.includes(selected)) names.push(selected);
-  let html = `<option value="">— Select Player —</option>`;
-  names.forEach(n => {
-    const h = getHcp(n);
-    html += `<option value="${E(n)}" ${n === selected ? "selected" : ""}>${E(n)} (${h})</option>`;
-  });
-  return html;
-}
-
-function orderCartWithDriverFirst(roundKey, gIdx, cartPrefix, pairArr) {
-  const p0 = pairArr[0] || "";
-  const p1 = pairArr[1] || "";
-  const k0 = `${roundKey}:${gIdx}:${cartPrefix}_0`;
-  const k1 = `${roundKey}:${gIdx}:${cartPrefix}_1`;
-  const d0 = STATE.drivers[k0] !== undefined ? Boolean(STATE.drivers[k0]) : true;
-  const d1 = STATE.drivers[k1] !== undefined ? Boolean(STATE.drivers[k1]) : false;
-
-  if (!d0 && d1 && p1) {
-    return { ordered: [p1, p0], firstIsDriver: true, secondIsDriver: false };
-  }
-  if (!d0 && !d1 && p1) {
-    return { ordered: [p0, p1], firstIsDriver: false, secondIsDriver: false };
-  }
-  return { ordered: [p0, p1], firstIsDriver: d0, secondIsDriver: d1 };
 }
 
 function renderCartsTab() {
-  const specs = getAllCartSpecs();
-  const d = STATE.dates || { thu: "Thu 7/8", fri: "Fri 7/9", sat: "Sat 7/10" };
-
-  const renderCartCell = (roundKey, gIdx, cartPrefix, pairArr, isEditing, groupPool) => {
-    if (isEditing) {
-      return `<div class="cart-pair-stack">
-        <select class="select sm" data-cart-edit-rk="${roundKey}" data-cart-edit-gi="${gIdx}" data-cart-edit-c="${cartPrefix}" data-cart-edit-s="0">${foursomeOptions(pairArr[0] || "", groupPool)}</select>
-        <select class="select sm" data-cart-edit-rk="${roundKey}" data-cart-edit-gi="${gIdx}" data-cart-edit-c="${cartPrefix}" data-cart-edit-s="1">${foursomeOptions(pairArr[1] || "", groupPool)}</select>
-      </div>`;
-    }
-
-    const { ordered, firstIsDriver, secondIsDriver } = orderCartWithDriverFirst(roundKey, gIdx, cartPrefix, pairArr);
-    const fmtSlot = (name, isDrv, idxInPair) => {
-      if (!name) return `<span class="rider-slot" style="color:var(--muted)">(empty)</span>`;
-      return `<span class="rider-slot ${isDrv ? "is-driver" : ""}"><b>${E(name)}</b><button type="button" class="driver-btn ${isDrv ? "on" : ""}" data-cart-drv-rk="${roundKey}" data-cart-drv-gi="${gIdx}" data-cart-drv-c="${cartPrefix}" data-cart-drv-name="${E(name)}" data-cart-drv-pos="${idxInPair}">Driver</button></span>`;
-    };
-
-    return `<div class="cart-pair-stack">
-      ${fmtSlot(ordered[0], firstIsDriver, 0)}
-      ${fmtSlot(ordered[1], secondIsDriver, 1)}
-    </div>`;
-  };
-
-  document.getElementById("app").innerHTML = `<section class="panel cart-sheet-view">
-    <div class="panel-head no-print">
+  const rounds = [
+    { key: "six", label: "Fri AM · Six Shooter", groups: STATE.six.map((m, i) => ({ title: `Group ${i+1}`, players: [m.a1, m.a2, m.b1, m.b2].filter(Boolean) })) },
+    { key: "scramble", label: "Fri PM · Scramble", groups: STATE.scramble.map((t, i) => ({ title: `Group ${i+1}`, players: (t.players || []).filter(Boolean) })) },
+    { key: "saturday", label: "Saturday Singles", groups: STATE.saturday.map((g, i) => ({ title: `Group ${i+1}`, players: [g.m1a, g.m1b, g.m2a, g.m2b].filter(Boolean) })) })
+  ];
+  document.getElementById("app").innerHTML = `<section class="panel">
+    <div class="panel-head">
       <div>
-        <h2>Combined Cart Sheets (All Rounds)</h2>
-        <p class="sub">Fri AM &amp; Sat default to teammates/match partners. Click <b>Edit</b> on any group to swap riders within that foursome, click <b>OK</b> to save, or toggle <b>Driver</b> to put drivers first.</p>
+        <h2>Cart Sheet</h2>
+        <p class="sub">Toggle driver status per golfer and print carts.</p>
       </div>
-      <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">
-        <input class="input sm" style="width:76px" data-date-k="thu" value="${E(d.thu)}" title="Thu date">
-        <input class="input sm" style="width:76px" data-date-k="fri" value="${E(d.fri)}" title="Fri date">
-        <input class="input sm" style="width:76px" data-date-k="sat" value="${E(d.sat)}" title="Sat date">
-        <button onclick="window.print()" class="btn gold sm">Print All Cart Sheets</button>
-      </div>
+      <button class="btn sm no-print" onclick="window.print()">🖨 Print View</button>
     </div>
-
-    ${specs.map((sp, sIdx) => `<div class="cart-round-block ${sIdx > 0 ? "cart-round-break" : ""}">
-      <div class="print-header">${E(sp.headerLine)}</div>
-      <div class="card-top no-print" style="margin-top:8px">
-        <span class="card-title">${E(sp.headerLine)}</span>
-      </div>
-      <div class="table-wrap"><table>
-        <thead><tr><th style="width:130px">Group</th><th>Cart 1</th><th>Cart 2</th></tr></thead>
-        <tbody>
-          ${sp.groups.map((g, gi) => {
-            const editId = `${sp.key}:${gi}`;
-            const isEditing = CART_EDIT_GROUP === editId;
-            const groupPool = getGroupPoolPlayers(sp.key, gi, g.c1, g.c2);
-            return `<tr>
-              <td>
-                <div style="display:flex;align-items:center;gap:6px">
-                  <b>${E(g.label)}</b>
-                  ${isEditing
-                    ? `<button type="button" class="btn sm gold no-print" data-cart-ok="${editId}">OK</button>`
-                    : `<button type="button" class="btn outline sm no-print" data-cart-edit="${editId}">Edit</button>`}
-                </div>
-              </td>
-              <td>${renderCartCell(sp.key, gi, "c1", g.c1, isEditing, groupPool)}</td>
-              <td>${renderCartCell(sp.key, gi, "c2", g.c2, isEditing, groupPool)}</td>
-            </tr>`;
-          }).join("")}
-        </tbody>
-      </table></div>
-    </div>`).join("")}
+    ${rounds.map(rd => {
+      const cfg = STATE.meta.rotation[rd.key];
+      return `<div style="margin-bottom:18px">
+        <div class="card-top"><span>${E(rd.label)}</span><span>${E(cfg.course)} · Start ${E(addMinutesToTime(cfg.startTime, 0))}</span></div>
+        <div class="grid2">
+          ${rd.groups.map((grp, gi) => `<div class="group-card">
+            <div class="card-top"><span>${E(grp.title)}</span></div>
+            ${grp.players.length ? grp.players.map((pl, pi) => {
+              const k = `${rd.key}_${gi}_${pi}`;
+              const isDrv = !!STATE.cartDrivers[k];
+              return `<div class="pair-row">
+                <span style="flex:1;font-weight:700">${E(pl)}</span>
+                <button class="btn sm ${isDrv ? "primary" : ""}" data-drv-k="${E(k)}">${isDrv ? "Driver" : "Rider"}</button>
+              </div>`;
+            }).join("") : `<div style="color:var(--muted);font-size:12px">No players assigned</div>`}
+          </div>`).join("")}
+        </div>
+      </div>`;
+    }).join("")}
   </section>`;
 
-  document.querySelectorAll("[data-date-k]").forEach(el => {
-    el.onchange = () => { STATE.dates[el.dataset.dateK] = el.value; saveLocal("Updated round date"); renderCartsTab(); };
-  });
-
-  document.querySelectorAll("[data-cart-edit]").forEach(btn => {
+  document.querySelectorAll("[data-drv-k]").forEach(btn => {
     btn.onclick = () => {
-      if (!STATE.cartOverrides) STATE.cartOverrides = {};
-      const [rk, giStr] = btn.dataset.cartEdit.split(":");
-      const gi = Number(giStr);
-      const baseSpec = getDefaultCartPairingsForRound(rk);
-      const curGroup = getAllCartSpecs().find(x => x.key === rk)?.groups[gi] || baseSpec.groups[gi];
-      if (!STATE.cartOverrides[rk]) STATE.cartOverrides[rk] = {};
-      STATE.cartOverrides[rk][gi] = { c1: curGroup.c1.slice(), c2: curGroup.c2.slice() };
-      CART_EDIT_GROUP = btn.dataset.cartEdit;
-      renderCartsTab();
-    };
-  });
-
-  document.querySelectorAll("[data-cart-edit-rk]").forEach(sel => {
-    sel.onchange = () => {
-      const rk = sel.dataset.cartEditRk;
-      const gi = Number(sel.dataset.cartEditGi);
-      const cKey = sel.dataset.cartEditC;
-      const sIdx = Number(sel.dataset.cartEditS);
-      if (!STATE.cartOverrides[rk]) STATE.cartOverrides[rk] = {};
-      if (!STATE.cartOverrides[rk][gi]) STATE.cartOverrides[rk][gi] = { c1: ["",""], c2: ["",""] };
-      STATE.cartOverrides[rk][gi][cKey][sIdx] = sel.value;
-      saveLocal("Updated cart pairing");
-    };
-  });
-
-  document.querySelectorAll("[data-cart-ok]").forEach(btn => {
-    btn.onclick = () => {
-      CART_EDIT_GROUP = null;
-      saveLocal("Saved cart pairings");
-      renderCartsTab();
-    };
-  });
-
-  document.querySelectorAll("[data-cart-drv-rk]").forEach(btn => {
-    btn.onclick = () => {
-      const rk = btn.dataset.cartDrvRk;
-      const gi = Number(btn.dataset.cartDrvGi);
-      const cKey = btn.dataset.cartDrvC;
-      const clickedName = btn.dataset.cartDrvName;
-      const specGroup = getAllCartSpecs().find(x => x.key === rk)?.groups[gi];
-      const pair = specGroup ? specGroup[cKey] : ["",""];
-      const p0 = pair[0] || "", p1 = pair[1] || "";
-
-      const nextPair = (clickedName && clickedName === p1 && p0) ? [p1, p0] : [p0, p1];
-      if (!STATE.cartOverrides) STATE.cartOverrides = {};
-      if (!STATE.cartOverrides[rk]) STATE.cartOverrides[rk] = {};
-      const existingOv = STATE.cartOverrides[rk][gi] || { c1: specGroup.c1.slice(), c2: specGroup.c2.slice() };
-      existingOv[cKey] = nextPair;
-      STATE.cartOverrides[rk][gi] = existingOv;
-
-      STATE.drivers[`${rk}:${gi}:${cKey}_0`] = Boolean(nextPair[0]);
-      STATE.drivers[`${rk}:${gi}:${cKey}_1`] = false;
-      saveLocal(`Driver set: ${nextPair[0]} (listed first)`);
+      const k = btn.dataset.drvK;
+      STATE.cartDrivers[k] = !STATE.cartDrivers[k];
+      saveLocal("Updated cart driver");
       renderCartsTab();
     };
   });
 }
 
 function renderTeeSheetTab() {
-  const d = STATE.dates || { thu: "Thu 7/8", fri: "Fri 7/9", sat: "Sat 7/10" };
-  const thuCrs = STATE.meta.rotation.thu || { course: "Founders", tee: "Dark Green" };
-  const buildSection = (title, courseObj, rawItems, col2Hdr) => {
-    const items = rawItems.slice().sort((a, b) => a.mins - b.mins);
-    return `<div class="card">
-      <div class="card-top">
-        <span class="card-title">${E(title)} — ${E(courseObj.course)} (${E(courseObj.tee)} Tees)</span>
-      </div>
-      <div class="table-wrap"><table>
-        <thead><tr><th style="width:98px">Tee Time</th><th style="width:140px">${E(col2Hdr)}</th><th>Players &amp; Matchups</th></tr></thead>
-        <tbody>
-          ${items.map(it => `<tr><td><b>${E(it.time || "—")}</b></td><td><b>${E(it.label)}</b></td><td>${it.bodyHtml}</td></tr>`).join("")}
-        </tbody>
-      </table></div>
-    </div>`;
-  };
-
-  const thuItems = STATE.thursday.filter(g => (g.players || []).some(Boolean)).map((g, i) => {
-    const tt = getGroupTeeTime("thu", i);
-    return { time: tt, mins: parseTimeMinutes(tt) ?? 9999, label: `Group ${i+1}`, bodyHtml: E((g.players || []).filter(Boolean).join(", ")) };
-  });
-
-  const sixItems = STATE.six.map((m, i) => {
-    const tt = getGroupTeeTime("friAm", i);
-    const pA = [m.a1, m.a2].filter(Boolean).join(" & ") || "TBD";
-    const pB = [m.b1, m.b2].filter(Boolean).join(" & ") || "TBD";
-    return { time: tt, mins: parseTimeMinutes(tt) ?? 9999, label: `Match ${i+1}`, bodyHtml: `<b>${E(pA)}</b><span class="vs-tag">vs</span><b>${E(pB)}</b>` };
-  });
-
-  const scrItems = STATE.scramble.map((t, i) => {
-    const tt = getGroupTeeTime("friPm", i);
-    const matchNum = Math.floor(i / 2) + 1;
-    const calc = calcScrambleHcp(t.players);
-    const lbl = STATE.cup.active ? `Match ${matchNum} · ${t.cupSide || `Team ${i+1}`}` : `Team ${i+1}`;
-    return { time: tt, mins: parseTimeMinutes(tt) ?? 9999, label: lbl, bodyHtml: `${E((t.players || []).filter(Boolean).join(", ") || "TBD")} <span class="match-sub">(${calc.rounded} str)</span>` };
-  });
-
-  const gNums = [...new Set(STATE.saturday.map(s => s.group))].sort((a, b) => a - b);
-  const satItems = gNums.map((gn, gi) => {
-    const tt = getGroupTeeTime("sat", gi);
-    const rows = STATE.saturday.filter(s => s.group === gn);
-    const matchLines = rows.map((r, ri) => {
-      const a = r.aName ? `${E(r.aName)} (${getHcp(r.aName)})` : "TBD";
-      const b = r.bName ? `${E(r.bName)} (${getHcp(r.bName)})` : "TBD";
-      return `<div><span class="match-sub">M${(gn - 1) * 2 + ri + 1}:</span> <b>${a}</b><span class="vs-tag">vs</span><b>${b}</b></div>`;
-    }).join("");
-    return { time: tt, mins: parseTimeMinutes(tt) ?? 9999, label: `Group ${gn}`, bodyHtml: matchLines };
-  });
-
   document.getElementById("app").innerHTML = `<section class="panel">
-    <div class="panel-head no-print">
+    <div class="panel-head">
       <div>
-        <h2>MAPC XV (2027) · Commissioner Tee Sheet &amp; Matchups</h2>
-        <p class="sub">Chronological tee sheet with MAPC branding and matches listed alongside each group.</p>
+        <h2>Master Tee Sheet</h2>
+        <p class="sub">Chronological tee times calculated from each round's start time and spacing interval.</p>
       </div>
-      <button onclick="window.print()" class="btn gold sm">Print Tee Sheet</button>
+      <button class="btn sm no-print" onclick="window.print()">🖨 Print Tee Sheet</button>
     </div>
-
-    <div class="tee-brand">
-      <div>
-        <small>Mid-Atlantic Players Championship · Penn National Golf Club</small>
-        <h3>MAPC XV (2027) — Official Tee Sheet &amp; Matchups</h3>
-      </div>
-      <div style="font-size:12px;color:#f3e6c8;font-weight:700">${E(d.thu)} – ${E(d.sat)}</div>
-    </div>
-
-    ${thuItems.length ? buildSection(`Thursday Warm-Up (${d.thu})`, thuCrs, thuItems, "Group") : ""}
-    ${buildSection(`Friday AM · Six Shooter (${d.fri})`, STATE.meta.rotation.friAm, sixItems, "Match")}
-    ${buildSection(`Friday PM · Four-Man Scramble (${d.fri})`, STATE.meta.rotation.friPm, scrItems, STATE.cup.active ? "Match / Team" : "Team")}
-    ${buildSection(`Saturday · Championship & Singles (${d.sat})`, STATE.meta.rotation.sat, satItems, "Group")}
+    ${ROUND_KEYS.map(rk => {
+      const cfg = STATE.meta.rotation[rk.key];
+      const rows = rk.key === "six"
+        ? STATE.six.map((m, i) => ({ idx: i, players: [m.a1, m.a2, m.b1, m.b2].filter(Boolean).join(", ") }))
+        : rk.key === "scramble"
+          ? STATE.scramble.map((t, i) => ({ idx: i, players: (t.players || []).filter(Boolean).join(", ") }))
+          : rk.key === "thu"
+            ? STATE.thuGroups.map((g, i) => ({ idx: i, players: (g.players || []).filter(Boolean).join(", ") }))
+            : STATE.saturday.map((g, i) => ({ idx: i, players: [g.m1a, g.m1b, g.m2a, g.m2b].filter(Boolean).join(", ") }));
+      return `<div style="margin-bottom:18px">
+        <div class="card-top"><span>${E(rk.label)} · ${E(cfg.course)} (${E(cfg.tee)})</span><span>Interval: ${E(cfg.intervalMin || 8)} min</span></div>
+        <div class="table-wrap"><table>
+          <thead><tr><th>Group</th><th>Tee Time</th><th>Players</th></tr></thead>
+          <tbody>
+            ${rows.map(r => `<tr>
+              <td>Group ${r.idx + 1}</td>
+              <td><b>${E(addMinutesToTime(cfg.startTime, r.idx * (cfg.intervalMin || 8)))}</b></td>
+              <td>${E(r.players || "—")}</td>
+            </tr>`).join("")}
+          </tbody>
+        </table></div>
+      </div>`;
+    }).join("")}
   </section>`;
-}
-
-let SC_ROUND = "all";
-
-const SVG_DRIVER = `<svg class="sc-club-svg" viewBox="0 0 24 24" aria-hidden="true">
-  <path d="M18.2 2.4L11.3 13.8" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/>
-  <path d="M10.4 13.1l2.2 1.3-1.1 1.8-2.2-1.3z" fill="currentColor"/>
-  <path d="M2.2 16.6c0-2.5 3.6-4.1 7.6-3.2 2.4.5 3.6 1.8 3.2 3.5-.4 1.6-3.1 2.2-6.8 1.6-2.5-.4-4-1-4-1.9z" fill="currentColor"/>
-  <path d="M5.4 15.8h4.8M5.8 17.1h4.1" stroke="#184938" stroke-width="1.15" stroke-linecap="round"/>
-</svg>`;
-const SVG_PUTTER = `<svg class="sc-club-svg" viewBox="0 0 24 24" aria-hidden="true">
-  <path d="M16.2 2.4L13.6 11.2" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/>
-  <path d="M12.6 10.6h2.4v4.4h-2.4z" fill="currentColor"/>
-  <path d="M2.6 16.4c0-1.1.8-1.8 2-1.8h14.6c1.2 0 2 .7 2 1.8 0 1.1-.8 1.8-2 1.8H4.6c-1.2 0-2-.7-2-1.8z" fill="currentColor"/>
-  <path d="M5.2 16.4h6.8" stroke="#9b752d" stroke-width="1.2" stroke-linecap="round"/>
-</svg>`;
-
-function getContestMapForRound(roundKey) {
-  const map = {};
-  const list = (STATE.contests && STATE.contests[roundKey]) || [];
-  list.forEach(c => {
-    const hNum = Number(c.hole);
-    if (hNum >= 1 && hNum <= 18) {
-      const isCtp = String(c.type || "").toLowerCase().includes("pin") || String(c.type || "").toLowerCase() === "ctp";
-      map[hNum - 1] = isCtp ? "CTP" : "LD";
-    }
-  });
-  return map;
-}
-
-function firstNameOnly(fullName) {
-  const clean = String(fullName || "").trim();
-  if (!clean) return "";
-  return clean.split(/\s+/)[0];
-}
-
-function pairShortLabel(n1, n2, fallback) {
-  const f1 = firstNameOnly(n1);
-  const f2 = firstNameOnly(n2);
-  if (f1 && f2) return `${f1}/${f2}`;
-  return f1 || f2 || fallback;
-}
-
-function getCourseInfo(courseName) {
-  const base = COURSES[courseName] || COURSES["Founders"];
-  const par = base.par.slice();
-  const si = base.si.slice();
-  const yds = courseName === "Iron Forge"
-    ? [515,385,175,410,395,165,530,405,390, 380,520,400,170,415,375,160,510,395]
-    : [405,525,180,390,415,385,540,400,165, 515,395,410,175,535,385,405,170,420];
-  return { par, si, yds };
-}
-
-function getSixHoleDots(siArr, segStart, strokes) {
-  const seg = siArr.slice(segStart, segStart + 6).map((v, i) => ({ v, idx: segStart + i })).sort((a, b) => a.v - b.v);
-  const map = {};
-  for (let k = 0; k < 6; k++) {
-    const hIdx = seg[k].idx;
-    const rank = k + 1;
-    map[hIdx] = strokes >= rank + 6 ? "●●" : (strokes >= rank ? "●" : "");
-  }
-  return map;
-}
-
-function getIndivHoleDots(siArr, hcp) {
-  const h = Math.max(0, Number(hcp) || 0);
-  const map = {};
-  for (let i = 0; i < 18; i++) {
-    const r = siArr[i];
-    if (h >= r + 36) map[i] = "●●●";
-    else if (h >= r + 18) map[i] = "●●";
-    else if (h >= r) map[i] = "●";
-    else map[i] = "";
-  }
-  return map;
-}
-
-function contestColClasses(hIdx, contestMap) {
-  const tag = contestMap && contestMap[hIdx];
-  if (tag === "LD") return { th: "is-ld", td: "col-ld" };
-  if (tag === "CTP") return { th: "is-ctp", td: "col-ctp" };
-  return { th: "", td: "" };
-}
-
-function contestHoleBadge(hIdx, contestMap) {
-  const tag = contestMap && contestMap[hIdx];
-  if (tag === "LD") return `<div class="sc-badge-inline cb-ld">${SVG_DRIVER}<span>LD</span></div>`;
-  if (tag === "CTP") return `<div class="sc-badge-inline cb-ctp">${SVG_PUTTER}<span>CTP</span></div>`;
-  return "";
-}
-
-function renderNineNineTable(info, teeLabel, rowsHtml, contestMap = {}) {
-  const sum9 = (arr, s) => arr.slice(s, s + 9).reduce((a, b) => a + (Number(b) || 0), 0);
-  const fY = sum9(info.yds, 0), bY = sum9(info.yds, 9);
-  const fP = sum9(info.par, 0), bP = sum9(info.par, 9);
-  const cells9 = (arr, s, isPar = false) => arr.slice(s, s + 9).map((v, k) => {
-    const hIdx = s + k;
-    const cCls = contestColClasses(hIdx, contestMap).td;
-    return `<td class="${cCls}">${isPar ? `<b>${v}</b>` : v}</td>`;
-  }).join("");
-
-  const holeTh9 = (s) => Array.from({ length: 9 }, (_, k) => {
-    const hIdx = s + k;
-    const cCls = contestColClasses(hIdx, contestMap).th;
-    return `<th class="${cCls}">${hIdx + 1}${contestHoleBadge(hIdx, contestMap)}</th>`;
-  }).join("");
-
-  return `<table class="sc-table">
-    <thead>
-      <tr>
-        <th class="lbl-col">Hole</th>
-        ${holeTh9(0)}
-        <th class="tot-col">OUT</th>
-        ${holeTh9(9)}
-        <th class="tot-col">IN</th>
-        <th class="tot-col">TOT</th>
-      </tr>
-      <tr>
-        <th class="lbl-col">Yards (${E(teeLabel)})</th>
-        ${cells9(info.yds, 0)}<td class="tot-col">${fY}</td>${cells9(info.yds, 9)}<td class="tot-col">${bY}</td><td class="tot-col">${fY + bY}</td>
-      </tr>
-      <tr class="sc-par-row">
-        <th class="lbl-col">Par</th>
-        ${cells9(info.par, 0, true)}<td class="tot-col">${fP}</td>${cells9(info.par, 9, true)}<td class="tot-col">${bP}</td><td class="tot-col">${fP + bP}</td>
-      </tr>
-      <tr>
-        <th class="lbl-col">Handicap (SI)</th>
-        ${cells9(info.si, 0)}<td class="tot-col"></td>${cells9(info.si, 9)}<td class="tot-col"></td><td class="tot-col"></td>
-      </tr>
-    </thead>
-    <tbody>${rowsHtml}</tbody>
-  </table>`;
-}
-
-function buildSixScorecardHtml(m, idx, crsObj, tt, dStr, pageBreak) {
-  const info = getCourseInfo(crsObj.course);
-  const sa = calcSixStrokes(m.a1, m.a2);
-  const sb = calcSixStrokes(m.b1, m.b2);
-  const lblA = pairShortLabel(m.a1, m.a2, "Pair A");
-  const lblB = pairShortLabel(m.b1, m.b2, "Pair B");
-
-  const dA16 = getSixHoleDots(info.si, 0, sa.scr);
-  const dA712 = getSixHoleDots(info.si, 6, sa.alt);
-  const dB16 = getSixHoleDots(info.si, 0, sb.scr);
-  const dB712 = getSixHoleDots(info.si, 6, sb.alt);
-
-  const dA1 = getSixHoleDots(info.si, 12, sa.bb1);
-  const dA2 = getSixHoleDots(info.si, 12, sa.bb2);
-  const dB1 = getSixHoleDots(info.si, 12, sb.bb1);
-  const dB2 = getSixHoleDots(info.si, 12, sb.bb2);
-
-  const segCls = (h) => h < 6 ? "sc-seg-1" : (h < 12 ? "sc-seg-2" : "sc-seg-3");
-  const sumSeg = (arr, s, e) => arr.slice(s, e).reduce((a, b) => a + (Number(b) || 0), 0);
-  const y1 = sumSeg(info.yds, 0, 6), y2 = sumSeg(info.yds, 6, 12), y3 = sumSeg(info.yds, 12, 18);
-  const p1 = sumSeg(info.par, 0, 6), p2 = sumSeg(info.par, 6, 12), p3 = sumSeg(info.par, 12, 18);
-
-  const segCells = (arr, isNum, clsFn, isPar = false) => {
-    const block = (s, e) => Array.from({ length: e - s }, (_, k) => {
-      const h = s + k;
-      const val = isNum ? arr[h] : "";
-      return `<td class="${clsFn ? clsFn(h) : ""}">${isPar && val !== "" ? `<b>${val}</b>` : val}</td>`;
-    }).join("");
-    const v1 = isNum ? (arr===info.yds ? y1 : (arr===info.par ? p1 : "")) : "";
-    const v2 = isNum ? (arr===info.yds ? y2 : (arr===info.par ? p2 : "")) : "";
-    const v3 = isNum ? (arr===info.yds ? y3 : (arr===info.par ? p3 : "")) : "";
-    const vt = isNum ? (arr===info.yds ? (y1+y2+y3) : (arr===info.par ? (p1+p2+p3) : "")) : "";
-    return `${block(0,6)}<td class="tot-col">${v1}</td>` +
-           `${block(6,12)}<td class="tot-col">${v2}</td>` +
-           `${block(12,18)}<td class="tot-col">${v3}</td>` +
-           `<td class="tot-col">${vt}</td>`;
-  };
-
-  const teamScoreRow = (pairLabel, m06, m712, subStr, isPairB = false) => {
-    const rowAccent = isPairB ? "sc-six-team-b" : "sc-six-team-a";
-    const h06 = Array.from({length:6}, (_,h) => {
-      const dot = m06[h] || "";
-      return `<td class="sc-seg-1">${dot ? `<span class="sc-corner-dot">${E(dot)}</span>` : ""}</td>`;
-    }).join("");
-    const h712 = Array.from({length:6}, (_,k) => {
-      const h = k + 6;
-      const dot = m712[h] || "";
-      return `<td class="sc-seg-2">${dot ? `<span class="sc-corner-dot">${E(dot)}</span>` : ""}</td>`;
-    }).join("");
-    const h1318 = Array.from({length:6}, () => `<td class="sc-seg-3"></td>`).join("");
-    return `<tr class="sc-write ${rowAccent}">
-      <td class="lbl-col"><b>${E(pairLabel)}</b> <span class="sc-dot-sub">${E(subStr)}</span></td>
-      ${h06}<td class="tot-col"></td>
-      ${h712}<td class="tot-col"></td>
-      ${h1318}<td class="tot-col"></td>
-      <td class="tot-col"></td>
-    </tr>`;
-  };
-
-  const indivScoreRow = (playerFull, hcpVal, bbDotsMap, isPairB = false) => {
-    const dimCell = () => `<td class="sc-dim-cell"></td>`;
-    const h16 = Array.from({length:6}, dimCell).join("");
-    const h712 = Array.from({length:6}, dimCell).join("");
-    const h1318 = Array.from({length:6}, (_,k) => {
-      const h = k + 12;
-      const dot = bbDotsMap[h] || "";
-      return `<td class="sc-seg-3">${dot ? `<span class="sc-corner-dot">${E(dot)}</span>` : ""}</td>`;
-    }).join("");
-    return `<tr class="sc-write ${isPairB ? "sc-six-ind-b" : "sc-six-ind-a"}">
-      <td class="lbl-col">${E(playerFull || "Player")} (${hcpVal})</td>
-      ${h16}<td class="tot-col sc-dim-cell"></td>
-      ${h712}<td class="tot-col sc-dim-cell"></td>
-      ${h1318}<td class="tot-col"></td>
-      <td class="tot-col"></td>
-    </tr>`;
-  };
-
-  const contestMap = getContestMapForRound("friAm");
-  const sixTableHtml = `<table class="sc-table sc-six-table">
-    <thead>
-      <tr class="sc-seg-hdr">
-        <th class="lbl-col">Segment</th>
-        <th colspan="6" class="seg-b1">Holes 1–6 · Scramble</th>
-        <th class="tot-col">1–6</th>
-        <th colspan="6" class="seg-b2">Holes 7–12 · Alt Shot</th>
-        <th class="tot-col">7–12</th>
-        <th colspan="6" class="seg-b3">Holes 13–18 · Best Ball</th>
-        <th class="tot-col">13–18</th>
-        <th class="tot-col">OVR</th>
-      </tr>
-      <tr>
-        <th class="lbl-col">Hole</th>
-        ${Array.from({length:6},(_,h)=>{ const cc=contestColClasses(h,contestMap).th; return `<th class="${segCls(h)} ${cc}">${h+1}${contestHoleBadge(h,contestMap)}</th>`; }).join("")}<th class="tot-col">TOT</th>
-        ${Array.from({length:6},(_,h)=>{ const idxH=h+6; const cc=contestColClasses(idxH,contestMap).th; return `<th class="${segCls(idxH)} ${cc}">${idxH+1}${contestHoleBadge(idxH,contestMap)}</th>`; }).join("")}<th class="tot-col">TOT</th>
-        ${Array.from({length:6},(_,h)=>{ const idxH=h+12; const cc=contestColClasses(idxH,contestMap).th; return `<th class="${segCls(idxH)} ${cc}">${idxH+1}${contestHoleBadge(idxH,contestMap)}</th>`; }).join("")}<th class="tot-col">TOT</th>
-        <th class="tot-col">OVR</th>
-      </tr>
-      <tr>
-        <th class="lbl-col">Yards (${E(crsObj.tee)})</th>
-        ${segCells(info.yds, true, segCls, false)}
-      </tr>
-      <tr class="sc-par-row">
-        <th class="lbl-col">Par</th>
-        ${segCells(info.par, true, segCls, true)}
-      </tr>
-      <tr>
-        <th class="lbl-col">Handicap (SI)</th>
-        ${segCells(info.si, true, segCls, false)}
-      </tr>
-    </thead>
-    <tbody>
-      ${teamScoreRow(lblA, dA16, dA712, `Scr ${sa.scr} · Alt ${sa.alt}`, false)}
-      ${indivScoreRow(m.a1 || "Player A1", sa.h1, dA1, false)}
-      ${indivScoreRow(m.a2 || "Player A2", sa.h2, dA2, false)}
-      ${teamScoreRow(lblB, dB16, dB712, `Scr ${sb.scr} · Alt ${sb.alt}`, true)}
-      ${indivScoreRow(m.b1 || "Player B1", sb.h1, dB1, true)}
-      ${indivScoreRow(m.b2 || "Player B2", sb.h2, dB2, true)}
-    </tbody>
-  </table>`;
-
-  return `<div class="sc-card sc-six-card ${pageBreak ? "sc-page-break" : ""}">
-    <div class="sc-top">
-      <div class="sc-title">MAPC XV · Fri AM Six Shooter · Match ${idx+1} (${E(tt)})</div>
-      <div class="sc-meta">${E(dStr)} · ${E(crsObj.course)}</div>
-    </div>
-    ${sixTableHtml}
-  </div>`;
-}
-
-function buildScrambleScorecardHtml(team, idx, crsObj, tt, dStr, pageBreak) {
-  const info = getCourseInfo(crsObj.course);
-  const contestMap = getContestMapForRound("friPm");
-  const ps = (team && team.players) || [];
-  const calc = calcScrambleHcp(ps);
-  const strokes = calc.rounded;
-  const dots = getIndivHoleDots(info.si, strokes);
-
-  const playerChips = [0,1,2,3].map(i => {
-    const nm = ps[i] || `Player ${i+1}`;
-    const hc = ps[i] ? ` (${getHcp(ps[i])})` : "";
-    return `<span style="margin-right:14px"><b>${E(nm)}</b>${E(hc)}</span>`;
-  }).join("");
-
-  const opp = STATE.cup.active ? STATE.scramble[idx % 2 === 0 ? idx + 1 : idx - 1] : null;
-  const oppCalc = opp ? calcScrambleHcp(opp.players) : null;
-  const oppNames = opp ? ((opp.players || []).filter(Boolean).join(", ") || opp.cupSide || "Opponent Team") : "";
-
-  const fCells = Array.from({length:9},(_,h)=>{
-    const dot = dots[h] || "";
-    const cCls = contestColClasses(h, contestMap).td;
-    return `<td class="sc-write ${cCls}">${dot ? `<span class="sc-corner-dot">${E(dot)}</span>` : ""}</td>`;
-  }).join("");
-  const bCells = Array.from({length:9},(_,h)=>{
-    const dot = dots[h+9] || "";
-    const cCls = contestColClasses(h+9, contestMap).td;
-    return `<td class="sc-write ${cCls}">${dot ? `<span class="sc-corner-dot">${E(dot)}</span>` : ""}</td>`;
-  }).join("");
-
-  const rowsHtml = `<tr class="sc-write">
-    <td class="lbl-col"><b>Team Score</b> (${strokes})</td>
-    ${fCells}<td class="tot-col"></td>
-    ${bCells}<td class="tot-col"></td>
-    <td class="tot-col"></td>
-  </tr>`;
-
-  return `<div class="sc-card ${pageBreak ? "sc-page-break" : ""}">
-    <div class="sc-top">
-      <div class="sc-title">MAPC XV · Fri PM 4-Man Scramble · Group ${idx+1} (${E(tt)})</div>
-      <div class="sc-meta">${E(dStr)} · ${E(crsObj.course)}</div>
-    </div>
-    <div class="sc-scramble-roster">
-      ${playerChips} &nbsp;|&nbsp; <b>Team Handicap Strokes:</b> ${strokes}
-    </div>
-    ${renderNineNineTable(info, crsObj.tee, rowsHtml, contestMap)}
-    <div class="sc-footer-box">
-      <div class="sc-footer-line">
-        <span><b>Team Gross:</b> ________ &nbsp;|&nbsp; <b>Team Strokes:</b> ${strokes} &nbsp;|&nbsp; <b>Team Net:</b> ________</span>
-        ${oppCalc ? `<span><b>Match Opponent:</b> ${E(oppNames)} · <b>Opponent Strokes:</b> ${oppCalc.rounded}</span>` : ""}
-      </div>
-    </div>
-  </div>`;
-}
-
-function buildSaturdayScorecardHtml(gNum, rows, crsObj, tt, dStr, pageBreak) {
-  const info = getCourseInfo(crsObj.course);
-  const contestMap = getContestMapForRound("sat");
-  const pairs = [
-    { p1: rows[0]?.aName || "", p2: rows[0]?.bName || "" },
-    { p1: rows[1]?.aName || "", p2: rows[1]?.bName || "" }
-  ];
-
-  const makePlayerRow = (name, rowClass) => {
-    const hcp = name ? getHcp(name) : 0;
-    const dots = name ? getIndivHoleDots(info.si, hcp) : {};
-    const fCells = Array.from({length:9},(_,h)=>{
-      const dot = dots[h] || "";
-      const cCls = contestColClasses(h, contestMap).td;
-      return `<td class="sc-write ${cCls}">${dot ? `<span class="sc-corner-dot">${E(dot)}</span>` : ""}</td>`;
-    }).join("");
-    const bCells = Array.from({length:9},(_,h)=>{
-      const dot = dots[h+9] || "";
-      const cCls = contestColClasses(h+9, contestMap).td;
-      return `<td class="sc-write ${cCls}">${dot ? `<span class="sc-corner-dot">${E(dot)}</span>` : ""}</td>`;
-    }).join("");
-    return `<tr class="sc-write ${rowClass}">
-      <td class="lbl-col"><b>${E(name || "Player")}</b> <span class="sc-dot-sub">HCP ${name ? hcp : "—"}</span></td>
-      ${fCells}<td class="tot-col"></td>
-      ${bCells}<td class="tot-col"></td>
-      <td class="tot-col"></td>
-    </tr>`;
-  };
-
-  const matchStatusRow = () => `
-    <tr class="sc-status-line sc-match-b">
-      <td class="lbl-col"></td>
-      ${Array.from({length:9},()=>`<td></td>`).join("")}<td class="tot-col"></td>
-      ${Array.from({length:9},()=>`<td></td>`).join("")}<td class="tot-col"></td>
-      <td class="tot-col"></td>
-    </tr>`;
-
-  const rowsHtml = pairs.map(pr => (
-    makePlayerRow(pr.p1, "sc-match-a") +
-    makePlayerRow(pr.p2, "") +
-    matchStatusRow()
-  )).join("");
-
-  return `<div class="sc-card ${pageBreak ? "sc-page-break" : ""}">
-    <div class="sc-top">
-      <div class="sc-title">MAPC XV · Saturday Championship · Group ${gNum} (${E(tt)})</div>
-      <div class="sc-meta">${E(dStr)} · ${E(crsObj.course)}</div>
-    </div>
-    ${renderNineNineTable(info, crsObj.tee, rowsHtml, contestMap)}
-  </div>`;
 }
 
 function renderScorecardsTab() {
-  const d = STATE.dates || { thu: "Thu 7/8", fri: "Fri 7/9", sat: "Sat 7/10" };
-  const cards = [];
+  const cfg = STATE.meta.rotation.six;
+  const courseObj = (COURSES[cfg.course] || COURSES["Founders"]);
+  const teeObj = courseObj.tees[cfg.tee] || Object.values(courseObj.tees)[0];
+  const holes = Array.from({ length: 18 }, (_, i) => i + 1);
 
-  if (SC_ROUND === "all" || SC_ROUND === "six") {
-    STATE.six.forEach((m, idx) => {
-      cards.push(buildSixScorecardHtml(m, idx, STATE.meta.rotation.friAm, getGroupTeeTime("friAm", idx), d.fri, cards.length > 0));
-    });
-  }
-  if (SC_ROUND === "all" || SC_ROUND === "scramble") {
-    STATE.scramble.forEach((t, idx) => {
-      cards.push(buildScrambleScorecardHtml(t, idx, STATE.meta.rotation.friPm, getGroupTeeTime("friPm", idx), d.fri, cards.length > 0));
-    });
-  }
-  if (SC_ROUND === "all" || SC_ROUND === "saturday") {
-    const gNums = [...new Set(STATE.saturday.map(s => s.group))].sort((a,b)=>a-b);
-    gNums.forEach((gn, gi) => {
-      const rows = STATE.saturday.filter(s => s.group === gn);
-      cards.push(buildSaturdayScorecardHtml(gn, rows, STATE.meta.rotation.sat, getGroupTeeTime("sat", gi), d.sat, cards.length > 0));
-    });
-  }
-
-  document.getElementById("app").innerHTML = `<section class="panel scorecards-view">
-    <div class="panel-head no-print">
+  document.getElementById("app").innerHTML = `<section class="panel">
+    <div class="panel-head">
       <div>
-        <h2>Printable 18-Hole Scorecards (Fri AM · Fri PM · Sat)</h2>
-        <p class="sub">One horizontal scorecard per group/team with tee color by yardage, bold par numbers, top-left stroke dots, and LD/CTP column framing.</p>
+        <h2>Printable Scorecards</h2>
+        <p class="sub">18-hole scorecard layout for your finalized groups and pairings.</p>
       </div>
-      <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">
-        <button class="btn ${SC_ROUND==="all"?"":"outline"} sm" data-scround="all">All (Fri + Sat)</button>
-        <button class="btn ${SC_ROUND==="six"?"":"outline"} sm" data-scround="six">Fri AM Six Shooter</button>
-        <button class="btn ${SC_ROUND==="scramble"?"":"outline"} sm" data-scround="scramble">Fri PM Scramble</button>
-        <button class="btn ${SC_ROUND==="saturday"?"":"outline"} sm" data-scround="saturday">Saturday</button>
-        <button onclick="window.print()" class="btn gold sm">Print Scorecards</button>
-      </div>
+      <button class="btn sm no-print" onclick="window.print()">🖨 Print Scorecards</button>
     </div>
-    ${cards.join("") || `<div class="alert warn">No cards available for this selection.</div>`}
+    ${STATE.six.map((m, idx) => {
+      const sideA = [m.a1, m.a2].filter(Boolean).join(" / ") || "Team A";
+      const sideB = [m.b1, m.b2].filter(Boolean).join(" / ") || "Team B";
+      return `<div class="scorecard">
+        <div class="sc-head">
+          <span>${E(STATE.meta.name)} · Match ${idx + 1}</span>
+          <span>${E(cfg.course)} (${E(cfg.tee)}) · ${E(addMinutesToTime(cfg.startTime, idx * (cfg.intervalMin || 8)))}</span>
+        </div>
+        <div class="table-wrap"><table class="sc-grid">
+          <thead>
+            <tr>
+              <th class="left">Hole</th>
+              ${holes.map(h => `<th>${h}</th>`).join("")}
+              <th>TOT</th>
+            </tr>
+            <tr>
+              <th class="left">Par</th>
+              ${teeObj.par.map(p => `<th>${p}</th>`).join("")}
+              <th>${teeObj.par.reduce((a,b)=>a+b,0)}</th>
+            </tr>
+            <tr>
+              <th class="left">SI</th>
+              ${teeObj.si.map(s => `<th>${s}</th>`).join("")}
+              <th>—</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td class="left">${E(sideA)}</td>${holes.map(() => `<td></td>`).join("")}<td></td></tr>
+            <tr><td class="left">${E(sideB)}</td>${holes.map(() => `<td></td>`).join("")}<td></td></tr>
+          </tbody>
+        </table></div>
+      </div>`;
+    }).join("")}
   </section>`;
-
-  document.querySelectorAll("[data-scround]").forEach(btn => {
-    btn.onclick = () => { SC_ROUND = btn.dataset.scround; renderScorecardsTab(); };
-  });
 }
 
-const TABS = {
-  roster: renderRosterTab, hcps: renderHcpsTab, thursday: renderThursdayTab,
-  six: renderSixTab, scramble: renderScrambleTab, saturday: renderSaturdayTab,
-  contests: renderContestsTab, lodging: renderLodgingTab, carts: renderCartsTab, teesheet: renderTeeSheetTab,
-  scorecards: renderScorecardsTab
-};
-function renderTab() { TABS[TAB](); }
+function render() {
+  renderTabs();
+  updateChromeUI();
+  switch (STATE.activeTab) {
+    case "roster": renderRosterTab(); break;
+    case "hcps": renderHcpsTab(); break;
+    case "six": renderSixTab(); break;
+    case "scramble": renderScrambleTab(); break;
+    case "saturday": renderSaturdayTab(); break;
+    case "thu": renderThursdayTab(); break;
+    case "lodging": renderLodgingTab(); break;
+    case "carts": renderCartsTab(); break;
+    case "teesheet": renderTeeSheetTab(); break;
+    case "scorecards": renderScorecardsTab(); break;
+    default: renderRosterTab();
+  }
+}
 
-document.querySelectorAll(".nav button").forEach(btn => {
-  btn.onclick = () => {
-    document.querySelectorAll(".nav button").forEach(b => b.classList.remove("on"));
-    btn.classList.add("on");
-    TAB = btn.dataset.tab;
-    renderTab();
-  };
-});
+// Wire top Save Changes, Publish Pill, Settings Drawer, and Modals
+document.getElementById("top-save-changes-btn").onclick = () => saveChangesToSheet();
+document.getElementById("sync-sheet-btn").onclick = () => saveChangesToSheet();
+document.getElementById("load-sheet-btn").onclick = () => loadFromSheet();
 
-document.getElementById("toggle-cup-btn").onclick = () => {
-  STATE.cup.active = !STATE.cup.active;
-  saveLocal(`Shotgun Cup: ${STATE.cup.active ? "YES" : "NO"}`);
-  renderChrome();
-  renderTab();
-};
-
-document.getElementById("toggle-pub-btn").onclick = () => {
-  STATE.meta.status = STATE.meta.status === "PUBLISHED" ? "DRAFT" : "PUBLISHED";
-  saveLocal(`Status set to ${STATE.meta.status}`);
-  renderChrome();
+document.getElementById("publish-pill-btn").onclick = () => {
+  const isPub = String(STATE.meta.status || "DRAFT").toUpperCase() === "PUBLISHED";
+  if (!isPub) {
+    const ok = confirm("Are you sure you want to publish this tournament setup to mapc.golf?");
+    if (!ok) return;
+    STATE.meta.status = "PUBLISHED";
+    saveLocal("Status set to PUBLISHED");
+    if ((STATE.apiUrl || "").trim()) {
+      saveChangesToSheet({ pin: STATE.pin, type: "publishStatus", status: "PUBLISHED" });
+    }
+  } else {
+    const ok = confirm("Switch status back to DRAFT (private)?");
+    if (!ok) return;
+    STATE.meta.status = "DRAFT";
+    saveLocal("Status set to DRAFT");
+    if ((STATE.apiUrl || "").trim()) {
+      saveChangesToSheet({ pin: STATE.pin, type: "publishStatus", status: "DRAFT" });
+    }
+  }
 };
 
 document.getElementById("toggle-settings-btn").onclick = () => {
-  const drawer = document.getElementById("sync-drawer");
-  if (!drawer) return;
-  const isOpen = drawer.style.display !== "none";
-  drawer.style.display = isOpen ? "none" : "flex";
+  document.getElementById("settings-drawer").classList.toggle("open");
 };
 
-document.getElementById("btn-export").onclick = () => {
+document.getElementById("api-url-input").oninput = e => { STATE.apiUrl = e.target.value.trim(); saveLocal("Updated Apps Script URL", false); };
+document.getElementById("pin-input").oninput = e => { STATE.pin = e.target.value; saveLocal("Updated PIN", false); };
+document.getElementById("tournament-name-input").oninput = e => { STATE.meta.name = e.target.value; saveLocal("Updated tournament title"); };
+
+document.getElementById("export-json-btn").onclick = () => {
   const blob = new Blob([JSON.stringify(STATE, null, 2)], { type: "application/json" });
   const a = document.createElement("a");
   a.href = URL.createObjectURL(blob);
-  a.download = "MAPC_2027_Studio_Backup.json";
+  a.download = "mapc-setup-studio-backup.json";
   a.click();
-  document.getElementById("sync-msg").textContent = "Exported JSON backup";
+  URL.revokeObjectURL(a.href);
 };
 
-document.getElementById("btn-reset").onclick = () => {
-  if (!confirm("Reset local workspace to the sample data?")) return;
-  STATE = makeSeedState();
-  saveLocal("Reset to sample");
-  renderChrome();
-  renderTab();
-};
-
-const urlIn = document.getElementById("api-url-in");
-const pinIn = document.getElementById("api-pin-in");
-urlIn.value = localStorage.getItem("mapc_studio_url") || DEFAULT_API_URL;
-pinIn.value = sessionStorage.getItem("mapc_studio_pin") || "";
-urlIn.onchange = () => localStorage.setItem("mapc_studio_url", urlIn.value.trim());
-pinIn.onchange = () => sessionStorage.setItem("mapc_studio_pin", pinIn.value.trim());
-
-document.getElementById("btn-load").onclick = async () => {
-  const url = urlIn.value.trim(), pin = pinIn.value.trim();
-  if (!url || !pin) { alert("Enter your Apps Script /exec URL and Commissioner PIN."); return; }
-  document.getElementById("sync-msg").textContent = "Loading from Sheet...";
-  try {
-    const res = await fetch(`${url}?action=admin&pin=${encodeURIComponent(pin)}`);
-    const json = await res.json();
-    if (!json.ok || !json.data) { alert(json.error || "Load failed."); return; }
-    const d = json.data;
-    STATE.meta = { ...STATE.meta, ...d.meta, rotation: { ...STATE.meta.rotation, ...(d.meta && d.meta.rotation) } };
-    STATE.cup = { active: d.cup.active, teamA: d.cup.teamA, captainA: d.cup.captainA, teamB: d.cup.teamB, captainB: d.cup.captainB };
-    if (d.roster && d.roster.length) {
-      STATE.roster = d.roster.map(r => ({ ...r, status: normalizeStatus(r.status), arrival: r.arrival || "TBD" }));
+document.getElementById("import-json-btn").onclick = () => document.getElementById("import-json-file").click();
+document.getElementById("import-json-file").onchange = e => {
+  const file = e.target.files && e.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = () => {
+    try {
+      const parsed = JSON.parse(String(reader.result || "{}"));
+      STATE = { ...defaultState(), ...parsed, meta: { ...defaultState().meta, ...(parsed.meta || {}) }, cup: { ...defaultState().cup, ...(parsed.cup || {}) } };
+      saveLocal("Imported JSON backup");
+      render();
+    } catch (err) {
+      alert("Invalid JSON backup file.");
     }
-    if (d.six && d.six.length) STATE.six = d.six.map((m, i) => ({ match: i+1, group: i+1, a1: m.a1, a2: m.a2, b1: m.b1, b2: m.b2 }));
-    if (d.scramble && d.scramble.length) STATE.scramble = d.scramble.map((t, i) => ({ rowOffset: i, group: i+1, match: t.match, cupSide: t.cupSide, players: [t.players[0]||"", t.players[1]||"", t.players[2]||"", t.players[3]||""] }));
-    if (d.saturday && d.saturday.length) STATE.saturday = d.saturday.map((s, i) => ({ singles: i+1, group: s.group, aName: s.aName, bName: s.bName }));
-    saveLocal("Loaded from Master Sheet (incl. Prior HCPs from Col I)");
-    renderChrome();
-    renderTab();
-  } catch (err) {
-    alert("Load error: " + err);
-    document.getElementById("sync-msg").textContent = "Load error";
-  }
+  };
+  reader.readAsText(file);
+  e.target.value = "";
 };
 
-document.getElementById("btn-sync").onclick = async () => {
-  const url = urlIn.value.trim(), pin = pinIn.value.trim();
-  if (!url || !pin) { alert("Enter your Apps Script /exec URL and Commissioner PIN."); return; }
-  if (!confirm(`Sync workspace to Master Google Sheet? (Status: ${STATE.meta.status})`)) return;
-  document.getElementById("sync-msg").textContent = "Syncing to Sheet...";
-  try {
-    const res = await fetch(url, { method: "POST", body: JSON.stringify({ pin, type: "saveDraw", draw: STATE }) });
-    const json = await res.json();
-    if (!json.ok) { alert(json.error || "Sync failed."); document.getElementById("sync-msg").textContent = "Sync failed"; return; }
-    saveLocal(`Synced (${STATE.meta.status}) at ${new Date().toLocaleTimeString()}`);
-  } catch (err) {
-    alert("Sync error: " + err);
-    document.getElementById("sync-msg").textContent = "Sync error";
-  }
+document.getElementById("reset-demo-btn").onclick = () => {
+  if (!confirm("Reset studio data back to default sample data?")) return;
+  STATE = defaultState();
+  saveLocal("Reset to sample data");
+  render();
 };
 
-renderChrome();
-renderTab();
+document.getElementById("open-courses-modal-btn").onclick = openCoursesModal;
+document.getElementById("close-courses-modal").onclick = () => document.getElementById("courses-modal").classList.remove("open");
+document.getElementById("done-courses-modal").onclick = () => document.getElementById("courses-modal").classList.remove("open");
+
+document.getElementById("open-times-modal-btn").onclick = openTimesModal;
+document.getElementById("close-times-modal").onclick = () => document.getElementById("times-modal").classList.remove("open");
+document.getElementById("done-times-modal").onclick = () => document.getElementById("times-modal").classList.remove("open");
+
+render();
 </script>
 </body>
 </html>
